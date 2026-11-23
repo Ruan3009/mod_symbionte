@@ -1,33 +1,36 @@
 # Symbiote Spider — Minecraft Bedrock
 
-Repositório de desenvolvimento do addon Symbiote Spider para Minecraft Bedrock (Android).
+Repositório dedicado ao addon Symbiote Spider. O projeto Mark II fica em outro repositório e não faz parte desta linha.
 
-> Projeto separado do repositório `mod-mark-2`. Não misturar os arquivos dos dois projetos.
+## Versão mais recente registrada
 
-## Linha de versões
+- **1.6.31 — Meteor Compatibility**
+- Base imediata: 1.6.30 Meteor Safety.
+- Fase 1 (meteoros e impacto): **em andamento**.
+- Fase 2 (incubação persistente do núcleo): ainda não iniciada.
+- Testes automatizados Node.js: **77 aprovados, 0 falhas**.
+- Teste real no Minecraft Bedrock Android: pendente.
 
-- **1.6.28 — Control & Playability:** base enviada pelo usuário.
-- **1.6.29 — Meteor Evolution:** primeira evolução do sistema de impacto de meteoros.
-- **1.6.30 — Meteor Safety:** proteção de construções, compactação e indexação de marcações, proteção contra escavação de troncos, ajustes em impactos aquáticos e geração em lotes.
+## Conteúdo preservado no GitHub
 
-## Estado atual
+- `docs/releases/`: changelogs, QA reports e documentação das versões.
+- `patches/v1.6.31_from_v1.6.30.patch.gz`: patch binário compactado com o delta exato de código da 1.6.30 para a 1.6.31.
+- `docs/phases/phase-1-meteors.md`: critérios e pendências para encerrar a fase 1.
 
-- Fase 1 — Meteoros e impacto: **em andamento**.
-- Fase 2 — Incubação persistente do núcleo: **não iniciada**.
-- Validação automatizada da 1.6.30: 70 testes aprovados no ambiente Node.js.
-- Validação real no Minecraft Bedrock Android: pendente.
+**Importante:** este repositório contém documentação e o patch de atualização; ele ainda não é um espelho integral do ZIP-fonte/Resource Pack. O addon instalável e o ZIP-fonte completo da 1.6.31 foram distribuídos separadamente para o usuário. Não considerar os arquivos completos do pack como backup no GitHub até que toda a árvore de fonte e mídia seja publicada.
 
-## Organização planejada
+## Regras do projeto
 
-- `SymbioteSpider_BP/`: Behavior Pack.
-- `SymbioteSpider_RP/`: Resource Pack.
-- `docs/`: changelogs, relatórios de QA, decisões técnicas e roadmap.
-- `releases/`: referências e checksums de versões distribuíveis.
+1. Cada versão parte da última versão confirmada; nunca rebaixar a base sem autorização.
+2. Preservar UUIDs, identidade, diálogos, habilidades, modelos, texturas, animações e áudio, salvo necessidade registrada.
+3. Não declarar uma fase concluída só com testes Node: validar no Bedrock Android quando necessário.
+4. Não misturar este projeto com o repositório `mod-mark-2`.
+5. Só avançar para a próxima fase quando a fase atual atender aos critérios documentados.
 
-## Regra de preservação
+## Dependências atuais do addon
 
-Cada versão deve partir da última versão confirmada. Não remover modelos, geometrias, texturas, animações, áudios, itens, diálogos ou habilidades existentes sem necessidade técnica e sem registrar a mudança. Não avançar de fase até que os critérios da fase atual estejam atendidos.
+- `@minecraft/server`: 1.17.0.
+- `@minecraft/server-ui`: 1.3.0.
+- `min_engine_version`: 1.21.60.
 
-## Limitações de validação
-
-Testes executados em Node.js verificam lógica isolada, estrutura, JSON, imports, integridade e empacotamento. Eles não substituem testes dentro do Minecraft Bedrock Android. Não declarar runtime confirmado sem teste real no jogo.
+Veja o [Changelog 1.6.31](docs/releases/v1.6.31/CHANGELOG.md), o [Relatório QA 1.6.31](docs/releases/v1.6.31/QA_REPORT.md) e o [README técnico 1.6.31](docs/releases/v1.6.31/README_PTBR.md).
