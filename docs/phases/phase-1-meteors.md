@@ -1,30 +1,32 @@
 # Fase 1 — Meteoros e impacto
 
-Status: **em andamento**. A fase 2 só deve começar após a validação dos critérios essenciais.
+Status: **em andamento**. Fase 2 só começa depois dos critérios essenciais.
 
-## Implementado nas versões 1.6.29–1.6.32
-- Impacto adaptativo por bioma, com consulta direta Dimension.getBiome na Script API 2.11.0 e fallback por blocos.
-- Efeitos, paletas, crateras e distribuição de fragmentos ajustados a terreno e água.
-- Pré-validação e revalidação do ponto de impacto.
-- Geração da cratera em lotes distribuídos por ticks.
-- Marcações persistentes de blocos colocados pelo jogador, compactadas por coluna X/Z, com migração e índice rápido.
-- Proteção conservadora de colunas com troncos e folhagem detectada.
-- Fragmentos e gosma não são liberados submersos; busca de superfície seca segura.
-- API estável 2.11.0/2.3.0, min_engine_version 1.26.60 e correção de Entity.isValid.
+## Implementado nas versões 1.6.29–1.6.34
+- Perfil por bioma com Dimension.getBiome na API 2.11.0 e fallback por blocos.
+- Cratera adaptativa, terreno/água, fragmentos e gosma em superfície seca.
+- Pré-validação e revalidação do centro antes do impacto.
+- Cratera em lotes; sequência visual com um callback pendente por vez.
+- Marcação persistente de blocos colocados, compactação por coluna, indexação e migração.
+- Falhas de leitura/gravação são fail-closed.
+- Centro precisa escavar profundidade completa e receber o piso meteórico para liberar payload.
+- Água decorativa limitada a 256 leituras.
+- Integração Node carrega o módulo de meteoros com Script API falsa e simula impacto válido, falha do centro e construção marcada.
 
 ## Testes automatizados
-- 1.6.32: 80 testes Node aprovados; 0 falhas.
-- 60 scripts JS/MJS e 33 JSONs verificados.
-- 309 arquivos de payload do RP idênticos à 1.6.31; 144 PNGs e 147 OGGs íntegros.
+- 1.6.34: 114 testes aprovados; 0 falhas.
+- 66 JS/MJS e 33 JSONs.
+- 330 arquivos do RP além do manifesto idênticos à 1.6.33; 147 OGG e 144 PNG íntegros.
+- Patch aplicado sobre cópia limpa: 458 arquivos comparados, sem diferenças.
 
 ## Pendências para encerrar
-1. Confirmar no Bedrock Android se os eventos de colocação e quebra registram as marcas.
+1. Confirmar eventos de colocação/quebra no Bedrock Android.
 2. Fechar e reabrir o mundo e confirmar persistência.
-3. Testar impactos em floresta, selva, manguezal, deserto, neve, montanha, terreno aberto e oceano.
-4. Verificar interrupções do impacto e garantir que não deixem cratera ou gosma em estado inconsistente.
-5. Observar desempenho no Android, sobretudo em crateras aquáticas.
-6. Confirmar partículas, sons, altura de queda, detritos e consulta de bioma em runtime.
-7. Reavaliar proteção de construções antigas e extensas compostas por blocos naturais.
+3. Testar floresta, selva, manguezal, deserto, neve, montanha, campo aberto e oceano.
+4. Verificar chunk unload, interrupção do lote e recuperação.
+5. Observar desempenho móvel em crateras aquáticas e grandes.
+6. Confirmar partículas, sons, altura da queda e getBiome no jogo.
+7. Reavaliar proteção de construções antigas e extensas de blocos naturais.
 
-## Próxima etapa
-Quando os critérios essenciais forem validados, avançar para a fase 2: incubação persistente do núcleo do meteoro.
+## Próxima fase
+Após a fase 1, começar incubação persistente do núcleo do meteoro.
