@@ -1,36 +1,28 @@
 # Symbiote Spider — Minecraft Bedrock
 
-Repositório de desenvolvimento do addon Symbiote Spider, separado do projeto Mark II.
+Repositório do addon Symbiote Spider, separado do projeto Mark II.
 
 ## Versão atual
-- **1.6.35 — Meteor Simulation Coverage**
-- Minecraft mínimo declarado: **1.26.60**.
-- Script API estável: **@minecraft/server 2.11.0** e **@minecraft/server-ui 2.3.0**.
-- Testes automatizados Node.js: **117 aprovados, 0 falhas**.
+- **1.6.36 — Build Protection Capacity Lock**
+- Minecraft mínimo: **1.26.60**; APIs estáveis `@minecraft/server` 2.11.0 e `@minecraft/server-ui` 2.3.0.
+- Testes automatizados: **125 aprovados, 0 falhas**.
 - Verificação estrutural: **66 JS/MJS e 33 JSONs**.
-- Simulações integradas: módulo real de meteoros executado com Script API falsa, mundo/blocos simulados.
-- Teste real no Minecraft Android 1.26.66.1: pendente; o usuário está temporariamente sem telefone para testar.
+- Comparação de recursos: 330 arquivos do RP idênticos à 1.6.35 (somente o manifesto principal mudou); 147 OGGs e 144 PNGs íntegros.
+- Bedrock Android 1.26.66.1 in-game: teste pendente, pois o usuário está temporariamente sem o aparelho.
 
 ## Estado das fases
-- Fase 1 — meteoros e impacto: **em andamento**.
+- Fase 1 — meteoros e impactos: **em andamento**.
 - Fase 2 — incubação persistente do núcleo: **não iniciada**.
 
-## Arquivos no repositório
-- `docs/releases/`: changelogs, QA reports, README técnico e checksums.
-- `docs/PHASE_ROADMAP_PTBR.md`: roteiro das nove fases.
-- `docs/phases/phase-1-meteors.md`: critérios de conclusão da fase 1.
-- `patches/`: deltas de atualização codificados em Base64 e instruções de reconstrução.
-- Os binários MCADDON e ZIP-fonte completos são distribuídos separadamente; este repositório ainda não é espelho integral de todos os recursos binários.
+## Mudança central da 1.6.36
+A proteção não descarta marcações antigas ao atingir 1.000 colunas ou 30.000 caracteres. Em vez disso, ativa `ss:meteor_build_marks_overflow` e bloqueia globalmente todos os meteoros. JSON corrompido também bloqueia os impactos e não é sobrescrito como lista vazia. A trava exige manutenção/auditoria explícita para ser removida. Se a própria gravação da trava falhar, a sessão atual segue bloqueada, mas a persistência precisa ser resolvida e confirmada.
+
+## Documentação
+- [Changelog 1.6.36](docs/releases/v1.6.36/CHANGELOG.md)
+- [QA 1.6.36](docs/releases/v1.6.36/QA_REPORT.md)
+- [Artefatos e checksums](docs/releases/v1.6.36/ARTIFACTS.md)
+- [Roteiro das nove fases](docs/PHASE_ROADMAP_PTBR.md)
+- [Critérios da fase 1](docs/phases/phase-1-meteors.md)
 
 ## Regras
-1. Cada versão parte da última fonte validada; nunca rebaixar sem autorização.
-2. Preservar UUIDs, modelos, geometrias, texturas, animações, controladores, itens, habilidades, diálogos e áudio.
-3. Testes Node e mocks não substituem a validação dentro do Minecraft Bedrock Android.
-4. Não avançar de fase até cumprir os critérios da fase atual.
-5. Não misturar este projeto com o repositório mod-mark-2.
-
-## Documentação atual
-- [Changelog 1.6.35](docs/releases/v1.6.35/CHANGELOG.md)
-- [Relatório QA 1.6.35](docs/releases/v1.6.35/QA_REPORT.md)
-- [Checksums 1.6.35](docs/releases/v1.6.35/ARTIFACTS.md)
-- [Roteiro das nove fases](docs/PHASE_ROADMAP_PTBR.md)
+Não regredir sem autorização; preservar UUIDs e recursos existentes; diferenciar mocks de testes reais no Bedrock; não avançar de fase antes de cumprir os critérios.
