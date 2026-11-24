@@ -9,9 +9,9 @@ As fases representam a ordem de evolução e integração. Alguns sistemas das f
 
 **Já avançou:** 1.6.29–1.6.35 aprimoraram perfis ambientais, crateras, água, árvores, leitura limitada de blocos, agendamento por lotes e simulações integradas. A 1.6.36 removeu o descarte silencioso de marcas antigas: ao exceder 1.000 colunas ou 30.000 caracteres, grava uma trava global persistente e cancela todos os meteoros em vez de esquecer construções. JSON corrompido também deixa a proteção em estado fail-closed.
 
-**Testes atuais:** 127 testes Node aprovados; 66 arquivos JS/MJS e 33 JSONs verificados. O módulo real de meteoros é simulado com Script API falsa, incluindo falhas de armazenamento e saturação. Isso não substitui execução no motor Bedrock.
+**Testes atuais:** 131 testes Node aprovados; 66 arquivos JS/MJS e 33 JSONs verificados. O módulo real de meteoros é simulado com Script API falsa, incluindo falhas de armazenamento e saturação. Isso não substitui execução no motor Bedrock.
 
-**Estado:** em andamento. O usuário está temporariamente sem celular para testar; validação real no Bedrock Android 1.26.66.1 ficará pendente. A trava global de saturação é intencional e exige manutenção/auditoria explícita para ser removida. A 1.6.37 corrige o diagnóstico: a trava independente é lida antes das marcas principais, então continua identificável mesmo se o JSON principal estiver ilegível.
+**Estado:** em andamento. O usuário está temporariamente sem celular para testar; validação real no Bedrock Android 1.26.66.1 ficará pendente. A trava global de saturação é intencional e exige manutenção/auditoria explícita para ser removida. A 1.6.37 corrige o diagnóstico: a trava independente é lida antes das marcas principais, então continua identificável mesmo se o JSON principal estiver ilegível. A 1.6.38 adicionou testes determinísticos para coordenadas negativas, limite horizontal do mundo, extremos de altura e isolamento entre dimensões.
 
 ## 2. Núcleo do meteoro e incubação
 **Objetivo:** o impacto não libera todas as gosmas imediatamente. O fragmento/núcleo passa por estágios antes de liberar um organismo.
