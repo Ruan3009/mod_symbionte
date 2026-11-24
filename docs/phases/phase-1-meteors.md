@@ -1,32 +1,38 @@
 # Fase 1 — Meteoros e impacto
 
-Status: **em andamento**. Fase 2 só começa depois dos critérios essenciais.
+Status: **em andamento**. A fase 2 só começa depois que os critérios essenciais forem cobertos e os resultados/limitações estiverem registrados.
 
-## Implementado nas versões 1.6.29–1.6.34
-- Perfil por bioma com Dimension.getBiome na API 2.11.0 e fallback por blocos.
-- Cratera adaptativa, terreno/água, fragmentos e gosma em superfície seca.
+## Implementado nas versões 1.6.29–1.6.35
+- Perfil ambiental por bioma com Dimension.getBiome na Script API 2.11.0 e fallback por blocos próximos.
+- Impacto adaptado a terreno seco, árvores, encostas e água; cratera/fragmentos em lotes.
 - Pré-validação e revalidação do centro antes do impacto.
-- Cratera em lotes; sequência visual com um callback pendente por vez.
-- Marcação persistente de blocos colocados, compactação por coluna, indexação e migração.
-- Falhas de leitura/gravação são fail-closed.
-- Centro precisa escavar profundidade completa e receber o piso meteórico para liberar payload.
-- Água decorativa limitada a 256 leituras.
-- Integração Node carrega o módulo de meteoros com Script API falsa e simula impacto válido, falha do centro e construção marcada.
+- Marcação persistente de blocos colocados pelo jogador, compactação por coluna X/Z, indexação e migração.
+- Proteção conservadora de troncos/folhagem identificados.
+- Falhas de leitura ou gravação da proteção são fail-closed: o terreno não é tratado como livre.
+- A coluna central precisa completar a escavação e receber o piso meteórico antes de liberar fragmentos ou simbiontes.
+- Falha de lote, scheduler ou callback de conclusão aborta a operação e impede a liberação biológica.
+- Detecção decorativa de água limitada a 256 leituras síncronas.
+- Simulação integrada Node carrega o módulo real de meteoros com Script API falsa e cobre impacto válido, centro protegido, falha do piso central, falha de leitura/gravação das marcas e falha de agendamento.
 
 ## Testes automatizados
-- 1.6.34: 114 testes aprovados; 0 falhas.
-- 66 JS/MJS e 33 JSONs.
-- 330 arquivos do RP além do manifesto idênticos à 1.6.33; 147 OGG e 144 PNG íntegros.
-- Patch aplicado sobre cópia limpa: 458 arquivos comparados, sem diferenças.
+- 1.6.35: **117 testes aprovados, 0 falhas**.
+- 66 JS/MJS e 33 JSONs verificados.
+- 330 arquivos de conteúdo do RP, excluindo manifest.json, idênticos à 1.6.34; 147 OGG e 144 PNG íntegros.
+- Patch 1.6.34 → 1.6.35 aplicado em cópia limpa: 468 arquivos, sem diferenças.
 
-## Pendências para encerrar
-1. Confirmar eventos de colocação/quebra no Bedrock Android.
-2. Fechar e reabrir o mundo e confirmar persistência.
-3. Testar floresta, selva, manguezal, deserto, neve, montanha, campo aberto e oceano.
-4. Verificar chunk unload, interrupção do lote e recuperação.
-5. Observar desempenho móvel em crateras aquáticas e grandes.
-6. Confirmar partículas, sons, altura da queda e getBiome no jogo.
-7. Reavaliar proteção de construções antigas e extensas de blocos naturais.
+## O que as simulações NÃO comprovam
+- Inicialização real da Script API 2.11.0 dentro do Bedrock Mobile.
+- Funcionamento real de Dimension.getBiome, eventos de colocação/quebra e dynamic properties.
+- Persistência ao fechar e reabrir o mundo.
+- Partículas, sons, chunks descarregados, desempenho no aparelho e comportamento do motor Minecraft.
+
+## Pendências para encerrar a fase
+1. Quando houver aparelho disponível, confirmar eventos de colocação/quebra e persistência após reabrir o mundo.
+2. Testar floresta, selva, manguezal, deserto, neve, montanha, campo aberto e oceano.
+3. Verificar interrupção/retomada de chunks e garantir que nenhum impacto parcial libere simbiontes.
+4. Observar desempenho móvel em crateras terrestres e aquáticas.
+5. Confirmar partículas, sons, altura da queda e consulta do bioma em runtime.
+6. Reavaliar proteção de construções antigas e extensas formadas por blocos naturais.
 
 ## Próxima fase
-Após a fase 1, começar incubação persistente do núcleo do meteoro.
+Depois da fase 1, começar a incubação persistente do núcleo do meteoro. Ela ainda não foi iniciada.
