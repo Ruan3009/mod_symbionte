@@ -2,41 +2,45 @@
 
 Status: **em andamento**.
 
-## Implementado até 1.6.39
-- Perfis por bioma via Dimension.getBiome na Script API 2.11.0, com fallback por blocos.
-- Cratera adaptativa, água, fragmentos e liberação da gosma apenas em superfície seca segura.
-- Pré-validação e revalidação do centro; crateras em lotes; cancelamento em falhas.
+## Implementado até 1.6.40
+- Perfis ambientais por bioma, com fallback por blocos.
+- Cratera adaptativa, leitura de superfície, comportamento específico para água e liberação de gosma somente em superfície seca segura.
+- Pré-validação e revalidação do centro; crateras em lotes; cancelamento seguro diante de falhas.
 - Marcação persistente de construções por coluna, migração e indexação.
-- Proteção fail-closed em falhas de leitura/gravação e em JSON corrompido.
-- Quando excede 1.000 colunas ou 30.000 caracteres, trava persistente global bloqueia todos os meteoros sem descartar marcas antigas.
-- A trava independente é lida antes da lista principal, então diagnósticos reconhecem a trava salva mesmo se o JSON principal estiver corrompido/ilegível.
-- Colunas periféricas sem leitura confiável são registradas como incertas; falhas de escavação ou de colocação do piso/rim são registradas como incompletas.
-- Fragmentos e simbiontes só são liberados se o centro estiver completo e nenhuma coluna periférica estiver incerta ou incompleta.
-- Árvores naturais reconhecidas continuam sendo preservadas como exclusões intencionais.
-- Simulações integradas importam o módulo real `meteor_events.js` com Script API falsa, incluindo saturação, falhas de armazenamento, scheduler, leitura periférica e escrita de blocos.
+- Proteção fail-closed em falhas de leitura/gravação e JSON corrompido.
+- Ao exceder a capacidade das marcas de construções, uma trava persistente global bloqueia os meteoros sem descartar proteções antigas.
+- Colunas periféricas sem leitura confiável são tratadas como incertas; falhas de escavação/piso/borda são incompletas.
+- Fragmentos e simbiontes só são liberados com centro concluído e sem coluna incerta/incompleta; árvores naturais reconhecidas são exclusões intencionais.
+- Diário persistente por impacto: identidade do meteoro, dimensão, centro, perfil ambiental, ordem determinística das colunas, cursor e tarefa pendente.
+- Antes de alterar uma coluna, as operações exatas são gravadas como estado anterior → estado esperado; depois, os blocos são relidos e verificados antes do checkpoint.
+- A retomada reconhece blocos que já chegaram ao estado esperado e não os escreve novamente.
+- Falha de scheduler ou indisponibilidade temporária da coluna pausa a execução mantendo a tarefa pendente.
+- Um bloco alterado durante a pausa não é sobrescrito; a coluna fica conflitante/incompleta e o conteúdo do meteoro não é liberado.
+- Diário inválido ou adulterado ativa trava de integridade independente e impede novos meteoros.
+- Diagnóstico mostra estado do diário, cursor/progresso ou trava de integridade.
 
-## Testes
-- 1.6.39: **133 testes Node aprovados**; 66 JS/MJS e 33 JSONs.
-- Resource Pack: somente `manifest.json` mudou em relação à 1.6.38; os demais arquivos foram comparados byte a byte e permaneceram idênticos.
-- 147/147 referências de áudio conferidas; modelos, texturas e animações não foram modificados.
-- Patch 1.6.39 aplicado à fonte limpa 1.6.38; a árvore resultante ficou idêntica à fonte 1.6.39 e passou novamente nos testes/checks.
-- ZIP-fonte reaberto: 133 testes e verificador estrutural aprovados.
-- Não houve execução dentro do Minecraft Bedrock Android nesta sessão.
+## Testes e verificações 1.6.40
+- `npm test`: **138 aprovados, 0 falhas**.
+- `npm run check`: **66 arquivos JS/MJS** verificados e **33 JSONs** analisados.
+- **147/147** referências/caminhos de áudio verificados.
+- Simulações integradas usam o módulo de meteoros real com Script API falsa: falha de checkpoint, escrita parcial, bloco alterado durante pausa, scheduler/chunk indisponível, payload interrompido e diário adulterado.
+- Patch 1.6.40 aplicado sobre a fonte 1.6.39 enviada pelo usuário: **520 arquivos comparados**, sem ausências, extras ou diferenças; testes e checks repetidos na árvore reconstruída.
+- Resource Pack: somente `manifest.json` mudou; os demais recursos permaneceram idênticos à 1.6.39. Modelos, texturas, animações e áudios não foram alterados.
+- Nenhuma execução dentro do Minecraft Bedrock Android foi feita nesta sessão.
 
-## Limitações e risco conhecido
-- Mocks não provam inicialização real da API, getBiome, eventos de construção, dynamic properties, partículas, sons ou desempenho.
-- Se exceder a capacidade, todos os meteoros são bloqueados até manutenção explícita.
-- Se a gravação da trava falhar, a sessão bloqueia em memória, mas a persistência após fechar o mundo não está confirmada.
-- Marcas baseadas em eventos não identificam retroativamente todas as construções antigas feitas com blocos naturais.
-- A 1.6.39 bloqueia o conteúdo do meteoro quando uma cratera fica incompleta, mas ainda não retoma automaticamente um impacto após descarregamento de chunk ou reinicialização do script.
+## Limitações e riscos conhecidos
+- Mocks não provam comportamento real do motor em descarregamento/recarregamento de chunks, persistência de propriedades dinâmicas após fechar o mundo, scheduler, efeitos ou desempenho Android.
+- O estágio de conteúdo usa **at-most-once**: após salvar `payload_started`, uma reinicialização não repete os spawns. Isso impede duplicatas, mas uma interrupção no meio pode deixar o payload parcial ou ausente.
+- A trava global por saturação de marcações de construção exige manutenção/auditoria explícita antes de ser removida.
+- Marcas por eventos não identificam retroativamente toda construção antiga feita com blocos naturais.
 
 ## Critérios restantes
-1. Confirmar eventos de colocação/quebra e persistência após fechar/reabrir.
-2. Testar biomas e impactos terrestres/aquáticos.
-3. Projetar uma rotina de recuperação/retomada de impactos interrompidos sem duplicar alterações.
-4. Testar chunks descarregados, scheduler e recuperação no motor real.
-5. Observar desempenho no Android.
-6. Confirmar efeitos visuais, sons e Dimension.getBiome em runtime.
-7. Projetar uma rotina de manutenção segura para liberar a trava de saturação sem perder proteções.
+1. Confirmar no Bedrock os eventos de colocação/quebra e persistência após fechar/reabrir o mundo.
+2. Testar biomas e impactos terrestres/aquáticos no motor.
+3. Testar retomada após descarregar/recarregar chunks e reiniciar o mundo/script.
+4. Verificar no jogo a retomada do scheduler, conflitos do terreno e ausência de duplicatas.
+5. Observar desempenho no Android e comportamento em servidor/multiplayer, quando aplicável.
+6. Confirmar efeitos visuais, sons e consulta de bioma em runtime.
+7. Projetar manutenção segura para liberar a trava de saturação sem perder proteções.
 
 A fase 2 (incubação persistente do núcleo) permanece não iniciada.
