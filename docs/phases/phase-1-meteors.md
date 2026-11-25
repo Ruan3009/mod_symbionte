@@ -28,7 +28,7 @@ Status: **em andamento**.
 - `npm run check`: **66 arquivos JS/MJS** verificados e **33 JSONs** analisados.
 - **147/147** referências/caminhos de áudio verificados.
 - Simulações integradas usam o módulo de meteoros real com Script API falsa: falha de checkpoint, escrita parcial, bloco alterado durante pausa, scheduler/chunk indisponível, plano de payload por entidade, reconhecimento por tag, estado incerto, migração de diário antigo e diário adulterado.
-- Patch 1.6.40 aplicado sobre a fonte 1.6.39 enviada pelo usuário: **520 arquivos comparados**, sem ausências, extras ou diferenças; testes e checks repetidos na árvore reconstruída.
+- Patch 1.6.41 aplicado sobre uma cópia limpa da fonte 1.6.40: a árvore reconstruída foi comparada com a fonte final, sem arquivos ausentes, extras ou diferenças; testes e checks repetidos na árvore reconstruída.
 - Resource Pack comparado com 1.6.40: somente `manifest.json` mudou; os demais recursos permaneceram idênticos. Modelos, texturas, animações e áudios não foram alterados.
 - Nenhuma execução dentro do Minecraft Bedrock Android foi feita nesta sessão.
 
