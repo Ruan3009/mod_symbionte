@@ -12,13 +12,15 @@ Este roteiro combina o estado real do código com o planejamento criativo. A pes
 **Estado:** implementação de código concluída; teste no Bedrock real pendente.
 
 ## 2. Núcleo e incubação
-**Implementado:** bloco persistente com dados por núcleo; incubação ambiental; fases visuais; sequência de ruptura; nascimento protegido contra duplicatas; alimentação por fragmentos; proteção contra mineração manual; autorrecuperação básica do índice.
+**Implementado:** bloco persistente com dados por núcleo; incubação ambiental; fases visuais e ruptura; nascimento protegido contra duplicatas; alimentação por fragmentos; proteção contra mineração; autorrecuperação do índice e reconciliação administrativa restrita.
 
 **Inspiração:** `Lethal Protector` / `Separation Anxiety` para descendência e separação; `Venom` (2018) #3–4 para história ancestral.
 
 **Propostas:** predisposição individual persistida; traços herdados com variação; estímulos que alterem energia/estabilidade sem pular maturação; sinais compreensíveis de eventos biológicos raros.
 
-**Estado:** em andamento; 190 testes Node passam; Bedrock real pendente.
+**Auditoria 1.6.49:** o evento real de clique/toque foi ligado ao fluxo unificado de investigação/alimentação/reconciliação. O Controle Symbiote no Criativo só recupera falhas de índice com dados íntegros; preserva backup de índice corrompido, nunca substitui outro backup e não apaga coordenadas de chunks descarregados. Tentativas anteriores de nascimento são apenas reconciliadas por token/tag, sem segundo spawn automático.
+
+**Estado:** em andamento; 208 testes Node passam; Bedrock real pendente.
 
 ## 3. Nascimento e fase livre da gosma
 **Implementado:** `ss:symbiote` livre, movimento rasteiro e base de autonomia; `ss:venom` é forma ligada/manifestada, não o ser que nasce do núcleo.
@@ -35,11 +37,12 @@ Este roteiro combina o estado real do código com o planejamento criativo. A pes
 **Propostas:** voz individual por perfil; memória episódica que afete decisões; vocabulário que mude gradualmente; reconhecer quem alimentou, ameaçou, protegeu ou rejeitou; comunicação não verbal para estados importantes; reduzir falas repetidas sem estado que as justifique.
 
 ## 5. Biologia, alimentação, energia e fraquezas
-**Implementado:** fome, energia, descanso e exposição parcialmente modelados; reserva nutritiva do núcleo já transfere energia ao recém-nascido.
+**Implementado:** fome, energia, descanso e exposição; reserva nutritiva do núcleo; fogo letal acumulativo e som como desorientação/expulsão.
 
-**Inspiração:** fogo/calor e vibrações sônicas são fraquezas clássicas em várias histórias, embora a intensidade varie entre indivíduos, épocas e continuidades. Na fase clássica do traje negro, ruído de alta intensidade desestabiliza o vínculo e ajuda Peter a se separar; histórias posteriores também mostram simbiontes suportando mais exposição ou desenvolvendo resistência.
+**Inspiração:** fogo/calor e vibrações sônicas são fraquezas clássicas em várias histórias, mas a intensidade varia entre indivíduos e continuidades. Na fase do traje negro, ruído intenso desestabiliza o vínculo e permite a separação.
 
-**Regra escolhida para o addon:** fogo é uma ameaça letal acumulativa: chama confirmada aumenta exposição e dano até a desintegração permanente do indivíduo; calor ambiente, lava ou magma isolados não contam como fogo. Som é uma ameaça sensorial e de vínculo: sinos acumulam desorientação; o Sonic Boom do Warden pesa mais; a perturbação prejudica autonomia/controle e pode expulsar o simbionte vivo, sem matar diretamente. A letalidade permanente por fogo é uma decisão de design aprovada pelo usuário, inspirada também pelas representações audiovisuais que ele citou, e não uma regra uniforme sem exceções em todo o cânone.
+**Fogo na 1.6.48:** dano confirmado de chama acumula exposição e dano até a desintegração permanente; lava, magma e temperatura isolados não contam. **Som:** sinos acrescentam perturbação, o Sonic Boom do Warden pesa mais e, no limite, expulsa o simbionte vivo sem matá-lo. A letalidade permanente por fogo é a regra de design escolhida para o addon, não uma lei universal dos quadrinhos.
+
 
 ## 6. Busca, avaliação e compatibilidade do hospedeiro
 **Implementado:** registro de hospedeiros, cálculo inicial de compatibilidade, força e preferências.
