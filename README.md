@@ -3,37 +3,34 @@
 Repositório de desenvolvimento do addon Symbiote Spider, separado do projeto Mark II.
 
 ## Versão atual
-- **1.6.48 — Flame Lethality & Sonic Expulsion**
+- **1.6.49 — Interactable Recovery & Core Integrity**
 - Minecraft mínimo: **1.26.60**; APIs estáveis `@minecraft/server` 2.11.0 e `@minecraft/server-ui` 2.3.0.
-- Testes Node.js: **198 aprovados, 0 falhas**.
+- Testes Node.js: **208 aprovados, 0 falhas**.
 - Verificação estrutural: **72 JS/MJS, 37 JSON e 147/147 referências de áudio**.
-- Fase 1: implementação de código concluída; validação Bedrock real pendente externamente.
-- Fase 2: em andamento; fase 5 recebeu a primeira implementação das fraquezas.
+- Fase 1: implementação de código concluída; validação Bedrock real pendente.
+- Fase 2: em andamento; interação, alimentação e recuperação segura agora estão ligadas pelo callback real do bloco.
 
-## Fraquezas da 1.6.48
-- **Fogo:** somente dano confirmado de chama acumula exposição e dano; aos 100 pontos, o indivíduo é desintegrado permanentemente. Quando o fogo cessa, a exposição diminui lentamente. Lava, magma, temperatura e explosões genéricas isoladas não ativam a regra.
-- **Som:** tocar manualmente um sino próximo acrescenta 14 pontos; um impacto confirmado de Sonic Boom do Warden acrescenta 40. Aos 28 pontos, autonomia e controle involuntário ficam suspensos; aos 65, a desorientação é severa; aos 100, o simbionte é expulso vivo. O som não o mata.
+## Auditoria e correções da 1.6.49
+A auditoria encontrou que a função de alimentação existia, mas o evento real do bloco chamava apenas a inspeção. O clique/toque agora passa por uma rotina integrada para investigação, alimentação e reconciliação administrativa. Segurando `ss:meteor_fragment`, o núcleo assimila um item e persiste +8 de reserva até 40. A análise informa a reserva e a energia de nascimento prevista, limitada a 100.
 
-Essa diferença é intencional: fogo é letal; som rompe o vínculo e prejudica os sentidos, mas não destrói o organismo. A letalidade permanente do fogo é uma regra de design aprovada para o addon, não uma lei universal sem exceções nos quadrinhos.
+O item `ss:symbiote_settings` funciona como Controle Symbiote no modo Criativo. Em núcleos `uncertain`, só repara falhas explicitamente ligadas ao índice mundial e após validar os dados biológicos e temporizadores. Índice malformado é preservado integralmente em `ss:meteor_core_block_index_backup_v1` antes de criar uma entrada mínima. Backup diferente nunca é sobrescrito. Índice cheio só remove registros de blocos carregados que comprovadamente deixaram de ser núcleos; coordenadas de chunks descarregados são mantidas.
 
-## Planejamento
+Se houve tentativa de nascimento, a ferramenta procura apenas confirmar a gosma já marcada. Não cria uma segunda. Erros biológicos, identidade incompleta e timers contraditórios não são resetados automaticamente.
+
+## Estado das fases
 - [Roteiro das nove fases](docs/PHASE_ROADMAP_PTBR.md)
 - [Pesquisa dos quadrinhos aplicada às nove fases](docs/COMICS_ADAPTATION_ROADMAP_PTBR.md)
-- [Fase 1 — meteoro e impacto](docs/phases/phase-1-meteors.md)
 - [Fase 2 — núcleo e incubação](docs/phases/phase-2-incubation.md)
 - [Fase 5 — biologia e fraquezas](docs/phases/phase-5-biology.md)
 
-## Documentação da 1.6.48
-- [Changelog](docs/releases/v1.6.48/CHANGELOG.md)
-- [Relatório de QA](docs/releases/v1.6.48/QA_REPORT.md)
-- [Instalação](docs/releases/v1.6.48/README_PTBR.md)
-- [Artefatos e hashes](docs/releases/v1.6.48/ARTIFACTS.md)
-- [Patch incremental](patches/v1.6.48_from_v1.6.47/README.md)
+## Documentação da 1.6.49
+- [Changelog](docs/releases/v1.6.49/CHANGELOG.md)
+- [Relatório de QA](docs/releases/v1.6.49/QA_REPORT.md)
+- [Instalação](docs/releases/v1.6.49/README_PTBR.md)
+- [Artefatos e hashes](docs/releases/v1.6.49/ARTIFACTS.md)
+- [Patch incremental](patches/v1.6.49_from_v1.6.48/README.md)
 
 ## Limitações conhecidas
-A fraqueza do sino detecta interação manual com `minecraft:bell`; sino acionado por redstone/projétil ainda não está conectado. O Sonic Boom é reconhecido quando atinge uma entidade. O núcleo continua usando `minecraft:geometry.full_block` e texturas 16×16; a malha 3D Void Meteor ainda não foi importada.
+A recuperação não reconstitui núcleos cujo próprio bloco foi destruído por explosão/edição externa. Diagnóstico/exportação avançada do backup, reação do núcleo embrionário a fogo/som, limite de muitos núcleos e geometria 3D Void Meteor continuam pendentes. O núcleo ainda usa `minecraft:geometry.full_block` e textura 16×16.
 
-Testes Node usam mocks. Não houve execução no Minecraft Bedrock Android nesta sessão, portanto dano real, persistência após reinício/chunk reload, efeitos, toque e desempenho ainda precisam de validação in-game.
-
-## Fonte e distribuição
-Os pacotes e o ZIP-fonte completo são fornecidos como artefatos desta conversa. A conexão atual do GitHub permite atualizar documentação e arquivos de texto, mas não oferece uma operação de upload de assets binários para Releases ou Git LFS; o ZIP-fonte ainda não está anexado à Release do repositório.
+Testes Node usam mocks. Não houve execução no Minecraft Bedrock Android 1.26.66.1 nesta sessão; interação real, persistência após reinício/chunk reload, efeitos e desempenho ainda precisam de validação in-game.
