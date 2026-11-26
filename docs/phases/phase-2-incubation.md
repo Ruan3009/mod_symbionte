@@ -1,61 +1,54 @@
 # Fase 2 — Núcleo do meteoro e incubação
 
-Status: **em andamento na 1.6.50**.
+Status: **em andamento na 1.6.51; as três prioridades técnicas foram implementadas, mas a validação Bedrock real ainda falta**.
 
-## Estrutura persistente
-- A 1.6.43 introduziu a entidade legada `ss:meteor_core`; mundos antigos continuam compatíveis.
-- Desde a 1.6.44, novos impactos usam `ss:meteor_core_block`, com propriedades dinâmicas individuais, tick nativo a cada 20 ticks e índice mundial de coordenadas (limite 256).
-- O bloco guarda identidade do impacto, perfil/espécie, estado pretendido, ambiente, progresso, duração, intenção de liberação e dados de recuperação. O armazenamento por bloco é conferido contra 1 KB.
-- O progresso pausa quando o chunk não está sendo processado; pistões não movem o núcleo.
-
-## Ambiente, estágios e nascimento — 1.6.45
-- Consulta bioma, água e fontes reconhecidas de calor nos seis blocos adjacentes.
-- Água próxima aplica fator 0,65; fonte ativa de calor próxima aplica 1,12; com o perfil do bioma, o fator final fica entre 0,35 e 1,5.
-- A luz é registrada e exibida, mas não altera o ritmo; não há simulação térmica completa.
-- Estágios: `sealed → awakening → active → ready → rupturing → released`, além de `uncertain` e `sterile`.
-- Ao chegar a 100%, ruptura leva cerca de 60 ticks (três segundos); `ss:symbiote` só nasce ao final. Brilho máximo 7.
+## Estrutura e incubação
+- A 1.6.43 introduziu a entidade legada ss:meteor_core; mundos antigos continuam compatíveis.
+- Desde 1.6.44, novos impactos usam ss:meteor_core_block, com propriedades por bloco, índice mundial, tick nativo a cada 20 ticks e limite de 1 KiB.
+- Ambiente (bioma, água e calor reconhecido) modifica a taxa; chunks não processados pausam o ciclo.
+- Estágios: sealed → awakening → active → ready → rupturing → released, além de uncertain e sterile.
+- Ruptura dura cerca de 60 ticks (três segundos); gosma só nasce ao final com identidade e token persistidos.
 
 ## Alimentação e interação — 1.6.46–1.6.49
-- Cada `ss:meteor_fragment` acrescenta 8 pontos à reserva, até 40, transferidos como energia inicial da gosma (`min(100, 65 + reserva)`).
-- Alimentar não acelera o progresso, não altera a taxa ambiental e não reduz a ruptura.
-- O callback real de clique/toque chama a rotina integrada: mão vazia investiga, fragmento alimenta, Controle Symbiote no Criativo solicita reconciliação restrita.
-- A transação confirma o consumo de exatamente um item; a análise mostra reserva e energia prevista.
-
-## Integridade e recuperação — 1.6.47–1.6.49
-- Mineração manual de `ss:meteor_core_block` é cancelada.
-- Se a entrada do índice sumir, mas o núcleo existir, o tick tenta reindexar sem alterar progresso, estágio ou reserva.
-- Índice malformado é copiado para backup antes da reconstrução; backup diferente nunca é sobrescrito. Coordenadas de chunks descarregados são preservadas.
-- Núcleos `uncertain` só são reconciliados quando a causa é explicitamente uma falha do índice e os dados/timers são válidos.
-- Tentativas de nascimento anteriores são reconciliadas por token/tag; nunca há segundo spawn automático.
+- Cada ss:meteor_fragment soma 8 à reserva, até 40; gosma nasce com min(100, 65 + reserva).
+- Alimentar não acelera maturação.
+- Mão vazia investiga; fragmento alimenta; Controle Symbiote no Criativo solicita recuperação restrita.
+- Snapshot e índice são persistidos com rollback quando uma das gravações falha.
+- Nascimento já tentado é reconciliado por token/tag; nunca repetido às cegas.
 
 ## Reação embrionária a fogo e som — 1.6.50
+- Chamas adjacentes ativas somam 22 pontos/s; aos 100, o núcleo vira sterile permanentemente e nunca libera gosma.
+- Exposição cai 1,5/s quando a chama cessa; lava, magma e temperatura não contam.
+- Sino manual soma 14; Sonic Boom que atinge entidade próxima soma 40.
+- Perturbação decai 0,35/s; a partir de 28 pausa incubação e temporizador de ruptura; abaixo de 28 retoma. Som não mata embrião nem antecipa nascimento.
 
-### Fogo: esterilização permanente
-- A cada tick nativo, verifica os seis blocos adjacentes.
-- Chamas aceitas: `minecraft:fire`, `minecraft:soul_fire`, `minecraft:campfire` e `minecraft:soul_campfire`. Campfires com `extinguished=true` não contam.
-- A exposição sobe **22 pontos por segundo**. Aos **100**, o núcleo grava `ss:core_fire_destroyed=true`, status `sterile` e estágio `sterile`.
-- Núcleos esterilizados são terminais: não progridem, não liberam `ss:symbiote` e não podem ser recuperados pelo Controle Symbiote. Entidades-núcleo legadas já esterilizadas também permanecem terminais.
-- Sem chama, exposição cai **1,5 ponto/s**. Lava, magma e temperatura isolada não contam.
-- A textura `meteor_core_sterile.png` escurece a casca e apaga o brilho, sem mudar a geometria.
+## Recuperação redundante — 1.6.51
+- Snapshot individual guarda ID, dimensão, coordenadas, estágio e propriedades biológicas relevantes.
+- Controle Symbiote no Criativo oferece recuperação até 48 blocos, na dimensão atual.
+- Só restaura na coordenada original quando chunk está carregado e a posição está livre.
+- Posição ocupada nunca é sobrescrita; progresso, reserva e estágio são preservados.
+- Núcleo estéril ou com dados/timers inválidos não é ressuscitado.
+- Se a tentativa de liberação já ocorreu, procura o descendente por token/tag e não cria outro.
 
-### Som: pausa sem matar o embrião
-- Sino tocado manualmente até 16 blocos: **+14 pontos**.
-- Sonic Boom reconhecido ao atingir uma entidade, com núcleo até 12 blocos da entidade atingida: **+40 pontos**.
-- A perturbação decai **0,35 ponto/s** enquanto o chunk está sendo processado.
-- A partir de **28**, pausa incubação e temporizador de ruptura; a partir de **65**, a severidade é reportada como alta.
-- Abaixo de 28, o ciclo retoma do progresso/temporizador salvo. Som não destrói o embrião, não elimina reserva e não libera gosma antes da hora.
-- Limitações: sino ativado por redstone/projétil não é detectado; Sonic Boom só é reconhecido quando atinge uma entidade.
+## Orçamento de carga — 1.6.51
+- Máximo de 256 núcleos por mundo.
+- Fila deduplicada por dimensão/coordenada.
+- Até 16 núcleos processados por tick de jogo.
+- Reconsulta o bloco no mundo antes de agir; diagnóstico exibe fila, total, lote máximo e atraso.
+- Teste automatizado com 40 núcleos confirma limite de lote, mas não mede FPS Android.
 
-## Investigação direta
-A mensagem exibe perfil/estado, estágio, progresso, bioma, água/calor/chama, exposição de fogo, perturbação sônica, luz, ritmo, reserva e energia prevista. Quando o núcleo está pausado, explica a causa; quando há exposição à chama, informa risco de esterilização.
+## Geometria Void Meteor — 1.6.51
+- geometry.symbiote.meteor_core contém oito cuboides grandes, base plana e projeções irregulares.
+- Extensão 29×26×29 px; mesma geometria em todos os estados.
+- Sete atlas 128×128: sealed, awakening, active, ready, rupturing, uncertain, sterile.
+- Fissuras roxas e brilho aumentam por estágio; sterile fica escuro e sem brilho.
+- Reconstrução baseada nas três capturas fornecidas, não a malha Sketchfab original.
 
-## Ainda falta
-1. Diagnóstico/exportação avançada do backup e reconciliação de falhas não reparáveis sem apagar dados.
-2. Recuperação redundante se o próprio bloco for removido por explosão/edição externa; após a remoção do block entity, os dados locais não podem ser reconstruídos sem cópia anterior.
-3. Limite, carga e telemetria para muitos núcleos simultâneos.
-4. Testes longos de reinício, chunk unload/reload, multiplayer, troca de dimensão e desempenho Android.
-5. Importar/adaptar a geometria Void Meteor mantendo a mesma silhueta angular e alterando texturas/rachaduras/iluminação por estágio.
-6. Validação real no Bedrock Android.
+## Limites e validação restante
+- Recuperação exige mesma dimensão, Criativo, raio de 48 blocos, chunk carregado e posição livre. Registros que não satisfazem isso ficam pendentes.
+- Falha do próprio diário/snapshot ou remoção externa sem registro não pode ser reconstruída com dados inventados.
+- Renderização e colisão não foram testadas dentro do Minecraft; modelo foi validado estruturalmente.
+- Ainda falta medição real com muitos núcleos, reinício/chunk unload, multiplayer e desempenho Android.
 
-## Testes automatizados
-Na 1.6.50, **218 testes passaram, 0 falhas** em duas execuções finais consecutivas. A cobertura inclui chama acumulativa e recuperação, campfire extinto, exclusão de lava/magma, estágio `sterile` terminal em bloco e entidade legada, bloqueio de recuperação de embrião queimado, pulsos de sino/Warden, pausa e retomada da incubação/ruptura e diagnóstico. Verificação: 72 JS/MJS, 37 JSONs e 147/147 referências de áudio. Testes Node usam mocks; não validam o runtime real.
+## QA automatizado
+**223 testes passaram, 0 falhas.** Check: 72 JS/MJS, 38 JSON e 147/147 referências de áudio. A suíte cobre rollback transacional, restauração de núcleo removido, posição ocupada, bloqueio após spawn tentado, scheduler com 40 núcleos e geometria/UV/atlas. O overlay foi aplicado a uma cópia limpa da 1.6.50 e reproduziu exatamente 661 arquivos. Testes Node usam mocks e não validam runtime real.
