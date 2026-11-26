@@ -3,32 +3,37 @@
 Repositório de desenvolvimento do addon Symbiote Spider, separado do projeto Mark II.
 
 ## Versão atual
-- **1.6.47 — Core Integrity & Index Recovery**
+- **1.6.48 — Flame Lethality & Sonic Expulsion**
 - Minecraft mínimo: **1.26.60**; APIs estáveis `@minecraft/server` 2.11.0 e `@minecraft/server-ui` 2.3.0.
-- Testes Node.js: **190 aprovados, 0 falhas**.
-- Verificação: **70 arquivos JS/MJS, 37 JSONs e 147/147 referências de áudio**.
-- Fase 1: implementação de código concluída; validação dentro do Bedrock pendente.
-- Fase 2: em andamento.
+- Testes Node.js: **198 aprovados, 0 falhas**.
+- Verificação estrutural: **72 JS/MJS, 37 JSON e 147/147 referências de áudio**.
+- Fase 1: implementação de código concluída; validação Bedrock real pendente externamente.
+- Fase 2: em andamento; fase 5 recebeu a primeira implementação das fraquezas.
 
-## Mudança da 1.6.47
-A mineração manual de `ss:meteor_core_block` agora é cancelada para proteger progresso, identidade e reserva nutritiva contra remoção acidental. Se o núcleo persistir, mas sua coordenada desaparecer do índice mundial, o tick tenta reconstruir o registro. Se o índice estiver inválido ou cheio, o núcleo passa para `uncertain`, preservando as propriedades e sem liberar uma gosma às cegas.
+## Fraquezas da 1.6.48
+- **Fogo:** somente dano confirmado de chama acumula exposição e dano; aos 100 pontos, o indivíduo é desintegrado permanentemente. Quando o fogo cessa, a exposição diminui lentamente. Lava, magma, temperatura e explosões genéricas isoladas não ativam a regra.
+- **Som:** tocar manualmente um sino próximo acrescenta 14 pontos; um impacto confirmado de Sonic Boom do Warden acrescenta 40. Aos 28 pontos, autonomia e controle involuntário ficam suspensos; aos 65, a desorientação é severa; aos 100, o simbionte é expulso vivo. O som não o mata.
 
-A alimentação da 1.6.46 continua: cada `ss:meteor_fragment` acrescenta 8 pontos à reserva (máximo 40), que é transferida como energia inicial à gosma, até 100. A alimentação não acelera a incubação.
-
-## Visual
-A geometria e as texturas atuais foram preservadas. O núcleo ainda usa `minecraft:geometry.full_block` e textura 16×16; a malha 3D Void Meteor ainda não foi importada. O plano visual é manter a mesma silhueta durante a incubação e intensificar as fissuras roxas e o brilho por estágio.
+Essa diferença é intencional: fogo é letal; som rompe o vínculo e prejudica os sentidos, mas não destrói o organismo. A letalidade permanente do fogo é uma regra de design aprovada para o addon, não uma lei universal sem exceções nos quadrinhos.
 
 ## Planejamento
 - [Roteiro das nove fases](docs/PHASE_ROADMAP_PTBR.md)
 - [Pesquisa dos quadrinhos aplicada às nove fases](docs/COMICS_ADAPTATION_ROADMAP_PTBR.md)
 - [Fase 1 — meteoro e impacto](docs/phases/phase-1-meteors.md)
 - [Fase 2 — núcleo e incubação](docs/phases/phase-2-incubation.md)
+- [Fase 5 — biologia e fraquezas](docs/phases/phase-5-biology.md)
 
-## Documentação da 1.6.47
-- [Changelog](docs/releases/v1.6.47/CHANGELOG.md)
-- [Relatório QA](docs/releases/v1.6.47/QA_REPORT.md)
-- [Instalação](docs/releases/v1.6.47/README_PTBR.md)
-- [Artefatos e hashes](docs/releases/v1.6.47/ARTIFACTS.md)
-- [Patch incremental](patches/v1.6.47_from_v1.6.46/README.md)
+## Documentação da 1.6.48
+- [Changelog](docs/releases/v1.6.48/CHANGELOG.md)
+- [Relatório de QA](docs/releases/v1.6.48/QA_REPORT.md)
+- [Instalação](docs/releases/v1.6.48/README_PTBR.md)
+- [Artefatos e hashes](docs/releases/v1.6.48/ARTIFACTS.md)
+- [Patch incremental](patches/v1.6.48_from_v1.6.47/README.md)
 
-**Limite de distribuição:** o ZIP-fonte completo e os pacotes instaláveis desta versão foram gerados e verificados, mas ainda não estão anexados como assets binários do GitHub. A conexão de repositório disponível permite editar arquivos de texto; ela não oferece upload de assets de Release ou Git LFS. O ZIP-fonte está sendo fornecido como arquivo nesta conversa. Testes Node com mocks não substituem execução real no Minecraft.
+## Limitações conhecidas
+A fraqueza do sino detecta interação manual com `minecraft:bell`; sino acionado por redstone/projétil ainda não está conectado. O Sonic Boom é reconhecido quando atinge uma entidade. O núcleo continua usando `minecraft:geometry.full_block` e texturas 16×16; a malha 3D Void Meteor ainda não foi importada.
+
+Testes Node usam mocks. Não houve execução no Minecraft Bedrock Android nesta sessão, portanto dano real, persistência após reinício/chunk reload, efeitos, toque e desempenho ainda precisam de validação in-game.
+
+## Fonte e distribuição
+Os pacotes e o ZIP-fonte completo são fornecidos como artefatos desta conversa. A conexão atual do GitHub permite atualizar documentação e arquivos de texto, mas não oferece uma operação de upload de assets binários para Releases ou Git LFS; o ZIP-fonte ainda não está anexado à Release do repositório.
