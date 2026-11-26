@@ -1,55 +1,60 @@
 # Fase 2 — Núcleo do meteoro e incubação
 
-Status: **em andamento desde a 1.6.43**.
+Status: **em andamento na 1.6.45**.
 
 ## Objetivo
-Um impacto não deve liberar todos os organismos imediatamente. Ele deixa núcleos persistentes que amadurecem em etapas e depois liberam uma gosma com identidade e estado já definidos pelo meteoro.
+Um impacto deixa um núcleo persistente que amadurece em etapas e só depois libera a gosma livre `ss:symbiote`. A fase inclui identidade biológica, ambiente, aparência, interação, nascimento seguro e recuperação.
 
-## Implementação inicial 1.6.43 — formato legado
-- A 1.6.43 introduziu a entidade persistente `ss:meteor_core`, separada da gosma `ss:symbiote`.
-- Novos impactos daquela versão criavam núcleos-entidade, que passaram a ser tratados como formato legado na 1.6.44.
-- Entidades `ss:meteor_core` já existentes em mundos antigos continuam processadas pelo ciclo de compatibilidade; não são apagadas nem confundidas com o bloco novo.
+## Estrutura persistente
+- A 1.6.43 introduziu `ss:meteor_core` como entidade persistente; entidades antigas continuam compatíveis.
+- Desde a 1.6.44, novos impactos usam `ss:meteor_core_block`, bloco customizado com propriedades dinâmicas individuais.
+- O bloco guarda ID, perfil/espécie, estado previsto, ambiente, progresso, intenção de nascimento e status de liberação.
+- O índice mundial guarda coordenadas sem varrer o mundo; tem limite de 256 entradas.
+- O armazenamento individual é verificado contra 1 KB. O bloco é imóvel para pistões.
+- `minecraft:tick` chama a lógica a cada 20 ticks. O progresso pausa enquanto o chunk não está sendo processado.
 
-## Implementação 1.6.44 — bloco-núcleo real
-- Novos impactos criam `ss:meteor_core_block`, um bloco customizado com `minecraft:block_entity` e `dynamic_properties: true`.
-- Cada bloco salva seu próprio ID, perfil, estado pretendido, ambiente, progresso, duração e estado da liberação, sem depender de um único registro global para a incubação individual.
-- O índice de mundo mantém as coordenadas/dimensões dos núcleos para diagnóstico sem varrer o mundo inteiro; núcleos em chunks indisponíveis são contados como descarregados.
-- Estágios visuais: `sealed`, `awakening`, `active`, `ready`, `released` e `uncertain`.
-- O componente nativo `minecraft:tick` dispara `onTick` a cada 20 ticks; o progresso só muda quando o motor processa o bloco carregado.
-- Tempo-base: 6.000 ticks (cerca de cinco minutos no tempo padrão); taxas iniciais continuam adaptadas ao perfil ambiental.
-- Propriedades do bloco são verificadas por leitura e o tamanho total é conferido contra o limite documentado de 1 KB por bloco.
-- O bloco é imóvel para pistões, mantendo a correspondência entre suas propriedades e a posição no índice.
-- Texturas próprias representam selado, despertando, ativo, pronto e incerto.
+## Ambiente atual — 1.6.45
+- Bioma atual consultado na posição do núcleo a cada tick.
+- Água líquida nos seis blocos adjacentes aplica fator **0,65**.
+- Fontes ativas de calor reconhecidas nos seis blocos adjacentes aplicam fator **1,12**.
+- O modificador do bioma continua ativo; taxa final fica limitada entre **0,35 e 1,5**.
+- Nível de luz é salvo e exibido na investigação, mas **não altera o ritmo** nesta versão.
+- Amostragem acompanha o mundo carregado; chunks descarregados pausam a incubação.
 
-## Investigação por interação direta
-- `onPlayerInteract` do componente de bloco é a forma normal de investigação.
-- No PC: botão direito do mouse com o cursor no núcleo. No celular: tocar no bloco.
-- A mensagem apresenta espécie prevista, estado biológico, estágio, porcentagem, ambiente e estado da liberação.
-- A análise tem cooldown de dois segundos por jogador/núcleo, não altera progresso e não consome item.
-- O comando `/scriptevent ss:investigate` fica como diagnóstico geral/compatibilidade; não é necessário para analisar o núcleo.
+Não é uma simulação térmica completa: o sistema reconhece blocos de calor específicos e adjacentes, não temperatura ambiente em graus ou exposição solar.
+
+## Aparência e nascimento — 1.6.45
+A mesma forma do bloco é mantida. Texturas por estágio deixam as fissuras e o brilho mais evidentes. A sequência é `sealed → awakening → active → ready → rupturing → released`; `uncertain` continua sendo um estado de segurança.
+
+Ao atingir 100%, o núcleo passa por uma sequência de aproximadamente três segundos: indica que está maduro, começa a romper e só depois libera a gosma. A emissão de luz varia por estágio e fica limitada a 7.
+
+**Limite de modelo:** o bloco ainda usa `minecraft:geometry.full_block` e texturas pixel-art 16×16. A 1.6.45 não importou a malha 3D da referência externa.
+
+## Investigação direta
+- Botão direito no PC ou toque no celular chama `onPlayerInteract`.
+- A mensagem mostra espécie/estado previstos, estágio, progresso, bioma, água/calor próximos, nível de luz e ritmo atual.
+- Cooldown de dois segundos por jogador/núcleo.
+- A investigação é informativa: não consome item e não acelera a incubação.
+- `/scriptevent ss:investigate` e o painel administrativo continuam como diagnóstico geral.
 
 ## Liberação e compatibilidade
-- Ao chegar a `ready`, o núcleo grava `attempted` antes do spawn da gosma.
-- A gosma livre `ss:symbiote` recebe espécie, estado de componente, identidade e metadados previstos pelo núcleo.
-- Uma tag exclusiva reconhece o organismo já criado após falha de checkpoint. Resultados incertos não são repetidos automaticamente.
-- Quando a gosma está confirmada, o bloco-núcleo é removido e sai do índice. Se não for possível confirmar o nascimento, ele fica `uncertain` para evitar duplicatas.
-- Diários antigos da 1.6.41/1.6.42 com payload `symbiote` e núcleos-entidade da 1.6.43 continuam compatíveis.
+A intenção de liberação é persistida antes do spawn. A gosma livre recebe espécie, identidade e estado previstos. Confirmação e tag exclusiva evitam duplicatas em falhas de checkpoint. Quando não é possível confirmar o nascimento, o núcleo vira `uncertain` e não repete o spawn às cegas.
 
 ## Ainda falta desenvolver
-1. Reação a temperatura, luz, água e condições reais de bloco/bioma, além dos modificadores iniciais atuais.
-2. Interação biológica além de investigar: alimentação/estímulo, recusa, aproximação ou outra resposta, depois de definir a biologia e o equilíbrio.
-3. Efeitos visuais/sonoros próprios por estágio, animação/partículas e sinal claro de maturação; refinar as texturas atuais.
-4. Regras de dano, exposição a fogo/som, destruição e recuperação do núcleo.
-5. Limpeza/diagnóstico de núcleos órfãos ou com estado incerto, sem apagar dados automaticamente.
-6. Testes longos de muitos núcleos simultâneos, persistência após reinício e comportamento em multiplayer.
-7. Integração total com a fase livre, mantendo a distinção: núcleo = bloco incubado; gosma = entidade autônoma após a liberação.
+1. Alimentação/estímulo e respostas biológicas por interação.
+2. Regras de dano e exposição a fogo/som, além de destruição/interrupção do núcleo.
+3. Recuperação e diagnóstico de núcleos órfãos ou incertos, sem apagar dados automaticamente.
+4. Limites e comportamento com muitos núcleos simultâneos.
+5. Testes longos de reinício, chunk unload/reload, multiplayer e desempenho Android.
+6. Integração completa e validação real do nascimento para a gosma autônoma.
+7. Refinamento do modelo 3D se a referência for adotada.
 
 ## Regras de segurança
-- Nenhuma gosma nasce enquanto o núcleo não chega ao estágio `ready`.
-- A espécie e o estado são guardados no núcleo; a gosma liberada precisa receber e confirmar os mesmos dados.
-- Uma entrada de liberação nunca é repetida às cegas.
-- O núcleo progride apenas enquanto é processado em chunk carregado.
-- Núcleos com dados inválidos são preservados como `uncertain`; não inventar uma espécie ou criar um organismo de fallback.
+- Nenhuma gosma nasce antes de `ready` e da sequência `rupturing`.
+- Espécie e estado são persistidos e precisam ser confirmados na entidade.
+- Uma tentativa de liberação nunca é repetida às cegas.
+- O núcleo progride apenas enquanto seu chunk está carregado.
+- Dados inválidos geram `uncertain`; não se inventa uma espécie de fallback.
 
 ## Testes automatizados
-A 1.6.43 cobre taxas ambientais, etapas, pausa de progresso, liberação, idempotência, estado incerto e compatibilidade de payload legado. A 1.6.44 acrescenta simulação de `onPlayerInteract`/`onTick`, análise sem avanço, cooldown por jogador/núcleo, armazenamento individual do bloco, limite de 1 KB, índice de blocos carregados/descarregados, textura de cada estágio e imobilidade por pistões. A bateria geral ficou em 175 testes aprovados; testes Node não substituem validação real dentro do Bedrock.
+Na 1.6.45, **180 testes Node passaram**, incluindo classificação de biomas, água/calor/luz, taxa efetiva, persistência ambiental, sequência de ruptura, liberação e estado incerto. A checagem validou 70 arquivos JS/MJS, 37 JSONs e 147/147 referências de áudio. Testes com mocks não substituem execução no Bedrock real.
