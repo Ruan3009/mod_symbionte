@@ -3,10 +3,10 @@
 Repositório de desenvolvimento do addon Symbiote Spider, separado do projeto Mark II.
 
 ## Versão atual
-- **1.6.41 — Per-Entity Impact Payload Recovery**
+- **1.6.42 — Entity State Alignment**
 - Minecraft mínimo: **1.26.60**; APIs estáveis `@minecraft/server` 2.11.0 e `@minecraft/server-ui` 2.3.0.
-- Testes automatizados Node.js: **142 aprovados, 0 falhas**.
-- Verificação estrutural: **66 JS/MJS e 33 JSONs**; 147/147 referências de áudio.
+- Testes automatizados Node.js: **151 aprovados, 0 falhas**.
+- Verificação estrutural: **68 JS/MJS e 33 JSONs**; 147/147 referências de áudio.
 - Teste dentro do Minecraft Android 1.26.66.1: pendente.
 
 ## Estado das fases
