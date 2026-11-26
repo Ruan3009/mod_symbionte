@@ -11,24 +11,27 @@ Este roteiro combina o estado real do código com o planejamento criativo. A pes
 
 **Estado:** implementação de código concluída; teste no Bedrock real pendente.
 
-## 2. Núcleo e incubação
-**Implementado:** bloco persistente com dados por núcleo; incubação ambiental; fases visuais e ruptura; nascimento protegido contra duplicatas; alimentação por fragmentos; proteção contra mineração; autorrecuperação do índice e reconciliação administrativa restrita.
+## 2. Núcleo do meteoro e incubação
+**Objetivo:** o meteoro deixa um núcleo persistente que amadurece em etapas e só libera a gosma livre no fim da ruptura.
 
-**Inspiração:** Lethal Protector / Separation Anxiety para descendência e separação; Venom (2018) #3–4 para história ancestral.
+**Base persistente (1.6.43–1.6.44):** entidades antigas `ss:meteor_core` continuam compatíveis; novos impactos usam `ss:meteor_core_block`, com propriedades por bloco, índice mundial, tick nativo e proteção contra pistões.
 
-**Alimentação e interação (1.6.46–1.6.49):** cada ss:meteor_fragment soma 8 de reserva, até 40, transferida para energia inicial da gosma (min(100, 65 + reserva)). O fragmento não acelera a maturação. Clique/toque investiga ou alimenta; Controle Symbiote no Criativo solicita reconciliação restrita. O diário individual e seu índice têm rollback em falha; nascimento já tentado nunca é repetido às cegas.
+**Ambiente e nascimento (1.6.45):** bioma, água e fontes reconhecidas de calor alteram a taxa; luz é registrada, mas não altera o progresso. Estágios `sealed → awakening → active → ready → rupturing → released`; ruptura de cerca de três segundos; brilho máximo 7 e proteção contra duplicatas.
 
-**Fogo e som no embrião (1.6.50):** chama ativa adjacente soma 22 de exposição/s; aos 100 o núcleo vira sterile permanentemente. Lava, magma e temperatura isolada não contam como chama. Sino manual soma 14; Sonic Boom que atinge entidade próxima soma 40. A perturbação decai 0,35/s e, a partir de 28, pausa incubação e ruptura; abaixo do limite retoma o ciclo. Som não mata o embrião nem provoca nascimento prematuro.
+**Alimentação e interação (1.6.46–1.6.49):** cada `ss:meteor_fragment` soma 8 pontos de reserva, até 40, transferida para energia inicial da gosma (`min(100, 65 + reserva)`). O fragmento não acelera a incubação. Clique/toque investiga ou alimenta; Controle Symbiote no Criativo solicita reconciliação restrita e transacional.
 
-**Recuperação redundante (1.6.51):** cada núcleo tem snapshot persistente com dimensão, coordenadas, estágio e dados biológicos. Snapshot e índice são gravados transacionalmente com rollback. O Controle Symbiote no Criativo recupera um núcleo removido por explosão/edição externa num raio de 48 blocos, desde que esteja na mesma dimensão, chunk carregado e posição original livre. Não sobrescreve blocos, não reinicia progresso/reserva e não ressuscita núcleos estéreis. Se a liberação já foi tentada, confirma o descendente por token/tag e nunca cria outro.
+**Fogo e som no embrião (1.6.50):** chama ativa adjacente soma 22 de exposição/s; aos 100, o núcleo vira `sterile` permanentemente. Lava, magma e temperatura isolada não contam como chama. Sino manual soma 14; Sonic Boom que atinge uma entidade próxima soma 40. A perturbação decai 0,35/s e, a partir de 28, pausa incubação e ruptura; abaixo do limite retoma o ciclo. Som não mata o embrião nem provoca nascimento prematuro.
 
-**Carga e desempenho (1.6.51):** limite de 256 núcleos por mundo; fila global deduplicada por dimensão/coordenada; até 16 núcleos processados por tick de jogo. O processador busca novamente o bloco por coordenada antes de atuar. Diagnóstico mostra fila, lote máximo, total processado e atraso. Teste com 40 núcleos valida o orçamento, mas não mede FPS Android.
+**Recuperação redundante (1.6.51):** cada núcleo possui snapshot persistente com posição, dimensão, estágio e dados biológicos. Snapshot e índice são gravados transacionalmente com rollback. O Controle Symbiote recupera um núcleo removido por explosão/edição externa na mesma dimensão, até 48 blocos, se a posição original estiver carregada e livre. Não sobrescreve blocos, não reinicia progresso/reserva e não ressuscita núcleos estéreis. Se a liberação já foi tentada, confirma o descendente por token/tag e nunca cria outro.
 
-**Visual Void Meteor (1.6.51):** geometria geometry.symbiote.meteor_core com oito cuboides grandes, base plana e projeções irregulares; extensão 29×26×29 px. A malha fica igual em todos os estágios. Sete atlas 128×128 alteram apenas texturas: rachaduras roxas e brilho aumentam até a ruptura; sterile apaga o brilho. É uma reconstrução baseada nas três capturas do usuário, não a malha original do Sketchfab.
+**Recuperação selecionável (1.6.52):** o Controle Symbiote apresenta uma lista paginada de núcleos recuperáveis, mostrando espécie, estágio, progresso, reserva, distância e coordenadas. O jogador seleciona um ID, em vez de depender apenas do núcleo mais próximo. A operação relê snapshot e posição no momento da escolha; se o chunk descarregar, a posição for ocupada ou os dados mudarem, não sobrescreve nenhum bloco. A lista é ordenada por distância, sete candidatos por página, e o raio é limitado a 48 blocos mesmo se um chamador pedir mais.
 
-**Ainda exige:** validação no Bedrock Android; testes de reinício, chunk unload/reload, multiplayer e desempenho com 100–256 núcleos; medição real de colisão/escala; recuperação quando o chunk está descarregado ou a posição está ocupada.
+**Carga e desempenho (1.6.51):** máximo de 256 núcleos por mundo; fila por dimensão/coordenada com deduplicação; até 16 núcleos processados por tick de jogo. O processador busca novamente o bloco pela coordenada para evitar referências obsoletas. Um teste automatizado com 40 núcleos confirma o limite por tick, mas não mede FPS real.
 
-**Estado:** as três prioridades técnicas foram implementadas e testadas automaticamente na 1.6.51. Fase 2 ainda não é considerada validada no jogo real.
+**Visual Void Meteor (1.6.51):** geometria `geometry.symbiote.meteor_core`, formada por oito cuboides grandes, base plana e projeções irregulares; extensão 29×26×29 px. A mesma malha permanece em todos os estágios. Sete atlas 128×128 alteram apenas a textura: rachaduras roxas e brilho aumentam com a maturação; `sterile` apaga o brilho. É uma reconstrução baseada nas três capturas enviadas, não a malha original do Sketchfab.
+
+**Estado:** interação, incubação, alimentação, recuperação redundante/selecionável, escalonamento e geometria estão implementados e cobertos por testes automatizados na 1.6.52 (227 testes). Faltam testes de reinício, chunk unload/reload, multiplayer, desempenho real e validação da renderização/colisão no Bedrock Android. A fase 2 ainda não está validada no jogo real.
+
 ## 3. Nascimento e fase livre da gosma
 **Implementado:** `ss:symbiote` livre, movimento rasteiro e base de autonomia; `ss:venom` é forma ligada/manifestada, não o ser que nasce do núcleo.
 
