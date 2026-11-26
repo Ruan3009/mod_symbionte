@@ -37,9 +37,9 @@ Este roteiro combina o estado real do código com o planejamento criativo. A pes
 ## 5. Biologia, alimentação, energia e fraquezas
 **Implementado:** fome, energia, descanso e exposição parcialmente modelados; reserva nutritiva do núcleo já transfere energia ao recém-nascido.
 
-**Inspiração:** vulnerabilidade sônica de Peter e metabolismo/fome em histórias de Venom; fogo/calor é recorrente em guias e histórias, mas varia por simbionte.
+**Inspiração:** fogo/calor e vibrações sônicas são fraquezas clássicas em várias histórias, embora a intensidade varie entre indivíduos, épocas e continuidades. Na fase clássica do traje negro, ruído de alta intensidade desestabiliza o vínculo e ajuda Peter a se separar; histórias posteriores também mostram simbiontes suportando mais exposição ou desenvolvendo resistência.
 
-**Propostas:** exposição a fogo acumulativa com recuo e perda de coesão; sino como estímulo sonoro detectável; pulso sônico do Warden como perturbação intensa que empurra/desorganiza ou pode separar, sem matar por padrão; repouso e recuperação; resistência aprendida limitada.
+**Regra escolhida para o addon:** fogo é uma ameaça letal acumulativa: chama confirmada aumenta exposição e dano até a desintegração permanente do indivíduo; calor ambiente, lava ou magma isolados não contam como fogo. Som é uma ameaça sensorial e de vínculo: sinos acumulam desorientação; o Sonic Boom do Warden pesa mais; a perturbação prejudica autonomia/controle e pode expulsar o simbionte vivo, sem matar diretamente. A letalidade permanente por fogo é uma decisão de design aprovada pelo usuário, inspirada também pelas representações audiovisuais que ele citou, e não uma regra uniforme sem exceções em todo o cânone.
 
 ## 6. Busca, avaliação e compatibilidade do hospedeiro
 **Implementado:** registro de hospedeiros, cálculo inicial de compatibilidade, força e preferências.
