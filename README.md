@@ -3,34 +3,37 @@
 Repositório de desenvolvimento do addon Symbiote Spider, separado do projeto Mark II.
 
 ## Versão atual
-- **1.6.49 — Interactable Recovery & Core Integrity**
+- **1.6.50 — Embryonic Flame & Sonic Response**
 - Minecraft mínimo: **1.26.60**; APIs estáveis `@minecraft/server` 2.11.0 e `@minecraft/server-ui` 2.3.0.
-- Testes Node.js: **208 aprovados, 0 falhas**.
+- Testes Node.js: **218 aprovados, 0 falhas**.
 - Verificação estrutural: **72 JS/MJS, 37 JSON e 147/147 referências de áudio**.
 - Fase 1: implementação de código concluída; validação Bedrock real pendente.
-- Fase 2: em andamento; interação, alimentação e recuperação segura agora estão ligadas pelo callback real do bloco.
+- Fase 2: em andamento; fogo e som agora também afetam o núcleo embrionário.
 
-## Auditoria e correções da 1.6.49
-A auditoria encontrou que a função de alimentação existia, mas o evento real do bloco chamava apenas a inspeção. O clique/toque agora passa por uma rotina integrada para investigação, alimentação e reconciliação administrativa. Segurando `ss:meteor_fragment`, o núcleo assimila um item e persiste +8 de reserva até 40. A análise informa a reserva e a energia de nascimento prevista, limitada a 100.
+## Reação do núcleo na 1.6.50
+**Fogo:** blocos adjacentes `fire`, `soul_fire`, `campfire` e `soul_campfire` ativos elevam a exposição em 22 pontos/s. Aos 100, o núcleo vira `sterile` permanentemente e nunca libera `ss:symbiote`. Sem chama, exposição cai 1,5 ponto/s. Lava, magma e temperatura isolada não contam.
 
-O item `ss:symbiote_settings` funciona como Controle Symbiote no modo Criativo. Em núcleos `uncertain`, só repara falhas explicitamente ligadas ao índice mundial e após validar os dados biológicos e temporizadores. Índice malformado é preservado integralmente em `ss:meteor_core_block_index_backup_v1` antes de criar uma entrada mínima. Backup diferente nunca é sobrescrito. Índice cheio só remove registros de blocos carregados que comprovadamente deixaram de ser núcleos; coordenadas de chunks descarregados são mantidas.
+**Som:** sino tocado manualmente a até 16 blocos acrescenta 14 pontos; Sonic Boom confirmado ao atingir entidade, com núcleo a até 12 blocos, acrescenta 40. A partir de 28, incubação e temporizador de ruptura ficam pausados; a partir de 65, a perturbação é severa. Decai 0,35 ponto/s e o ciclo retoma abaixo de 28. Som não mata o embrião nem provoca nascimento prematuro.
 
-Se houve tentativa de nascimento, a ferramenta procura apenas confirmar a gosma já marcada. Não cria uma segunda. Erros biológicos, identidade incompleta e timers contraditórios não são resetados automaticamente.
+A textura `sterile` mantém a geometria e escurece a casca, apagando o brilho. A análise mostra exposição de chama, perturbação sônica e estado de pausa.
 
-## Estado das fases
+## Preservação
+Alimentação por fragmento, callback integrado de clique/toque, Controle Symbiote no Criativo, backup do índice corrompido, reconciliação por token/tag, prevenção de duplicatas e proteção contra mineração da 1.6.49 continuam funcionando. Núcleos legados já marcados `sterile` também permanecem terminais.
+
+## Planejamento
 - [Roteiro das nove fases](docs/PHASE_ROADMAP_PTBR.md)
 - [Pesquisa dos quadrinhos aplicada às nove fases](docs/COMICS_ADAPTATION_ROADMAP_PTBR.md)
 - [Fase 2 — núcleo e incubação](docs/phases/phase-2-incubation.md)
 - [Fase 5 — biologia e fraquezas](docs/phases/phase-5-biology.md)
 
-## Documentação da 1.6.49
-- [Changelog](docs/releases/v1.6.49/CHANGELOG.md)
-- [Relatório de QA](docs/releases/v1.6.49/QA_REPORT.md)
-- [Instalação](docs/releases/v1.6.49/README_PTBR.md)
-- [Artefatos e hashes](docs/releases/v1.6.49/ARTIFACTS.md)
-- [Patch incremental](patches/v1.6.49_from_v1.6.48/README.md)
+## Documentação da 1.6.50
+- [Changelog](docs/releases/v1.6.50/CHANGELOG.md)
+- [Relatório de QA](docs/releases/v1.6.50/QA_REPORT.md)
+- [Instalação](docs/releases/v1.6.50/README_PTBR.md)
+- [Artefatos e hashes](docs/releases/v1.6.50/ARTIFACTS.md)
+- [Patch incremental](patches/v1.6.50_from_v1.6.49/README.md)
 
 ## Limitações conhecidas
-A recuperação não reconstitui núcleos cujo próprio bloco foi destruído por explosão/edição externa. Diagnóstico/exportação avançada do backup, reação do núcleo embrionário a fogo/som, limite de muitos núcleos e geometria 3D Void Meteor continuam pendentes. O núcleo ainda usa `minecraft:geometry.full_block` e textura 16×16.
+Sino por redstone/projétil ainda não é detectado. Sonic Boom é reconhecido quando atinge uma entidade; colisão com bloco vazio não é detectada. O núcleo ainda usa `minecraft:geometry.full_block` e textura 16×16; a malha 3D Void Meteor continua pendente.
 
-Testes Node usam mocks. Não houve execução no Minecraft Bedrock Android 1.26.66.1 nesta sessão; interação real, persistência após reinício/chunk reload, efeitos e desempenho ainda precisam de validação in-game.
+Testes Node usam mocks. Não houve execução no Minecraft Bedrock Android 1.26.66.1 nesta sessão; comportamento real dos eventos, textura, persistência após reinício/chunk reload e desempenho precisam de validação in-game.
