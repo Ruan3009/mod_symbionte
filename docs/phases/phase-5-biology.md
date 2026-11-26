@@ -1,24 +1,22 @@
 # Fase 5 — Biologia, alimentação, energia e fraquezas
 
-Status: **fraquezas iniciais implementadas na 1.6.48; fase continua em andamento**.
+Status: **fraquezas do simbionte vivo implementadas na 1.6.48; reação do núcleo embrionário integrada na 1.6.50. Fase em andamento.**
 
-## Fogo — letal e acumulativo
-- Causas confirmadas: `fire`, `fireTick`, `campfire` e `soulCampfire`.
-- Exposição ativa acumula 22 pontos/s e a gosma sofre 2,5 pontos adicionais de dano/s.
+## Fogo — letal, acumulativo e permanente
+- Causas confirmadas para o organismo vivo: `fire`, `fireTick`, `campfire` e `soulCampfire`.
+- Exposição ativa acumula 22 pontos/s e a gosma recebe 2,5 pontos adicionais de dano/s.
 - Aos 100 pontos, o indivíduo é desintegrado permanentemente e o vínculo é encerrado.
-- Sem chama, exposição cai 1,5 ponto/s.
-- Lava, magma, temperatura e explosão genérica isolada não ativam a regra.
+- Sem chama, exposição cai 1,5 ponto/s. Lava, magma, temperatura e explosão genérica isolada não ativam a regra.
+- No núcleo embrionário (1.6.50), fogo ativo adjacente soma 22 pontos/s; aos 100, o estágio vira `sterile` e não existe nascimento nem recuperação administrativa daquele indivíduo. Sem chama, a exposição do núcleo se recupera 1,5 ponto/s.
+- A letalidade permanente é uma regra de design aprovada para o addon, não uma lei invariável de todas as histórias.
 
 ## Som — desorientação e expulsão
-- Sino tocado manualmente até 16 blocos: +14 pontos.
-- Sonic Boom do Warden confirmado: +40 pontos.
-- A partir de 28, autonomia/controle involuntário são suspensos; 65 = desorientação severa; 100 = expulsão viva.
-- Após expulsão, o indivíduo conserva 55 pontos e recupera 1,5 ponto/s; vinculado, recupera 0,35 ponto/s.
-- Som não causa dano de saúde direto.
-- Limitação: sino manual detectado; redstone/projéteis ainda não.
-
-## Interpretação dos quadrinhos
-A vulnerabilidade sônica é clássica na história do traje negro: ruído intenso pode desestabilizar a ligação e permitir separação. Fogo/calor também aparece como fraqueza, mas a intensidade varia entre personagens e histórias. A letalidade permanente do fogo é uma regra de design específica deste addon, aprovada pelo usuário; não é tratada como lei invariável dos quadrinhos.
+- Sino tocado manualmente até 16 blocos: +14.
+- Sonic Boom confirmado do Warden: +40.
+- A partir de 28, autonomia e controle involuntário ficam suspensos; a partir de 65, desorientação severa; a 100, o simbionte vivo é expulso.
+- Após expulsão, mantém 55 pontos e recupera 1,5 ponto/s; vinculado, recupera 0,35 ponto/s. Som não causa dano de saúde direto.
+- No núcleo embrionário (1.6.50), a perturbação pausa incubação e contagem de ruptura a partir de 28; decai 0,35 ponto/s e retoma o ciclo abaixo do limite. Não mata o embrião nem antecipa nascimento.
+- Limitações: sino manual detectado; redstone/projétil ainda não. Sonic Boom é reconhecido quando atinge uma entidade.
 
 ## Próximas melhorias
-Feedback visual/sonoro progressivo, comportamento de fuga de chamas, sino por redstone/projétil, resistência aprendida limitada e testes reais de vínculo, fogo, Warden e multiplayer. A resposta do núcleo embrionário continua na fase 2.
+Feedback visual/sonoro progressivo, comportamento de fuga do fogo, sino por redstone/projétil, resistência adaptativa limitada, telemetria e testes reais de tempo, vínculo, chunks e multiplayer. A lógica do núcleo está coberta por mocks, mas precisa validação dentro do Bedrock.
