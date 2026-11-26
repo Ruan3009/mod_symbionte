@@ -35,7 +35,9 @@ Status: **em andamento**.
 - Resource Pack comparado com 1.6.40: somente `manifest.json` mudou; os demais recursos permaneceram idênticos. Modelos, texturas, animações e áudios não foram alterados.
 - Nenhuma execução dentro do Minecraft Bedrock Android foi feita nesta sessão.
 
-- Teste de consistência adicional: os 32 perfis têm seletores visuais únicos dentro do intervalo 0–31 de `ss:species`.\n\n## Limitações e riscos conhecidos
+- Teste de consistência adicional: os 32 perfis têm seletores visuais únicos dentro do intervalo 0–31 de `ss:species`.
+
+## Limitações e riscos conhecidos
 - Mocks não provam comportamento real do motor em descarregamento/recarregamento de chunks, persistência de propriedades dinâmicas após fechar o mundo, scheduler, efeitos ou desempenho Android.
 - O estágio de conteúdo usa **at-most-once por entrada**. Uma entidade marcada é reconhecida após falha no checkpoint; uma entrada tentada sem confirmação fica incerta e não é repetida. Se o jogo fechar entre spawn e aplicação/serialização da tag, aquela entrada pode faltar ou ficar incerta. Isso não é exatamente-uma-vez.
 - A trava global por saturação de marcações de construção exige manutenção/auditoria explícita antes de ser removida.
