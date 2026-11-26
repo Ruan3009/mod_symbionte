@@ -3,36 +3,33 @@
 Projeto de addon para Minecraft Bedrock, independente do projeto Mark II.
 
 ## Versão atual
-- **1.6.51 — Core Recovery, Load Budget & Void Meteor Model**
-- Minecraft mínimo: **1.26.60**; APIs estáveis @minecraft/server 2.11.0 e @minecraft/server-ui 2.3.0.
-- Testes Node.js: **223 aprovados, 0 falhas**.
-- Verificação estrutural: **72 JavaScript/MJS, 38 JSON e 147/147 referências de áudio**.
+- **1.6.52 — Selectable Core Recovery**
+- Minecraft mínimo: **1.26.60**; APIs estáveis `@minecraft/server` 2.11.0 e `@minecraft/server-ui` 2.3.0.
+- **227 testes Node aprovados, 0 falhas**.
+- Verificação estrutural: 72 JavaScript/MJS, 38 JSON e 147/147 referências de áudio.
 - Fase 1: implementação de código concluída; validação Bedrock real pendente.
-- Fase 2: recuperação redundante, limite de carga e geometria/texturas Void Meteor implementados; validação real pendente.
+- Fase 2: recuperação redundante com seleção, loteamento e modelo Void Meteor implementados; validação real pendente.
 
-## Recuperação redundante
-Cada núcleo mantém snapshot próprio com dimensão, coordenadas, estágio e propriedades biológicas. O item Controle Symbiote no Criativo permite **Recuperar núcleo perdido (48 blocos)**. A recuperação só ocorre na mesma dimensão e coordenada, com chunk carregado e espaço livre. O sistema não substitui blocos, não reinicia progresso/reserva e não repete nascimento já tentado. Snapshot e índice têm rollback conjunto se uma gravação falhar.
+## Recuperação selecionável (1.6.52)
+O Controle Symbiote no Criativo abre uma lista paginada de núcleos recuperáveis, em vez de restaurar automaticamente apenas o mais próximo. Cada opção mostra perfil, estágio, progresso, reserva nutritiva, distância e coordenadas. O jogador escolhe um ID específico.
 
-## Escalabilidade
-- Limite de **256 núcleos por mundo**.
-- Fila deduplicada por dimensão/coordenada.
-- Até **16 núcleos processados por tick de jogo**, com nova consulta do bloco antes de processar.
-- Diagnóstico mostra fila, total processado, maior lote e maior atraso.
-- Teste automatizado com 40 núcleos confirma o orçamento; não mede FPS real no Android.
+Antes de restaurar, o sistema relê o snapshot e revalida dados, dimensão, limite de 48 blocos, chunk carregado e posição livre. Se a posição tiver mudado desde a abertura do menu, a operação é recusada; nenhum bloco é sobrescrito. O progresso, temporizador e reserva são preservados. Páginas exibem sete candidatos por vez.
 
-## Geometria Void Meteor
-O bloco usa geometry.symbiote.meteor_core, formada por **oito cuboides grandes**, base plana e projeções irregulares; extensão 29×26×29 px. A mesma geometria é usada em todos os estágios. Sete atlas 128×128 alteram apenas a textura: as fissuras roxas e a luminosidade crescem conforme a incubação; sterile apaga o brilho. É uma reconstrução baseada nas três capturas enviadas, não a malha original extraída do Sketchfab.
+## Sistemas preservados da fase 2
+- Snapshots individuais e rollback transacional do índice/diário.
+- Limite de 256 núcleos por mundo e orçamento de até 16 por tick, com fila deduplicada.
+- Geometria Void Meteor de oito cuboides grandes, base plana e texturas progressivas de fissuras roxas.
+- Incubação ambiental, alimentação por fragmentos, reação embrionária a fogo/som, ruptura e prevenção de nascimento duplicado.
 
-## Preservação
-Incubação ambiental, alimentação por fragmentos, investigação por clique/toque, Controle Symbiote, proteção contra mineração, fraquezas de fogo e som, reação embrionária e prevenção de nascimento duplicado continuam presentes.
+## QA e limites
+A suíte Node passou com 227/227; o patch foi aplicado a uma cópia limpa da 1.6.51 e reproduziu exatamente os 681 arquivos da 1.6.52 (20 adicionados, 11 modificados, zero removidos). Os 147 áudios OGG foram preservados byte a byte. Testes usam mocks: Minecraft Bedrock Android 1.26.66.1 não foi executado. Renderização, colisão, persistência real, multiplayer e FPS ainda exigem validação no jogo.
 
 ## Documentação
 - [Roteiro das nove fases](docs/PHASE_ROADMAP_PTBR.md)
 - [Pesquisa dos quadrinhos](docs/COMICS_ADAPTATION_ROADMAP_PTBR.md)
 - [Fase 2 — núcleo e incubação](docs/phases/phase-2-incubation.md)
 - [Fase 5 — biologia e fraquezas](docs/phases/phase-5-biology.md)
-- [Relatório de QA 1.6.51](docs/releases/v1.6.51/QA_REPORT.md)
-- [Estado da fase 2 1.6.51](docs/releases/v1.6.51/PHASE_2_STATUS.md)
+- [Relatório QA 1.6.52](docs/releases/v1.6.52/QA_REPORT.md)
+- [Estado da fase 2 1.6.52](docs/releases/v1.6.52/PHASE_2_STATUS.md)
 
-## Limitações
-A recuperação requer Criativo, mesma dimensão, distância máxima de 48 blocos, chunk carregado e posição livre. Chunks descarregados ou posições ocupadas ficam pendentes. O limite de 256 e lote de 16/tick foram verificados com mocks, sem medição de FPS Android. A geometria foi validada estruturalmente, mas não renderizada no Minecraft nesta sessão. Testes Node não substituem teste real; Minecraft Bedrock Android 1.26.66.1 não foi executado.
+Os binários e o ZIP-fonte estão sendo fornecidos como artefatos desta conversa. A conexão GitHub disponível atualiza documentos, mas não oferece upload de assets binários de Release.
