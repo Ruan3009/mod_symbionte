@@ -2,6 +2,8 @@
 
 As fases organizam a evolução funcional e criativa do addon. Não são apenas etapas de programação: incluem IA, biologia, aparência, diálogos, vocabulário, direção vocal, áudio, conteúdo e integração.
 
+[Detalhes da fase 1](phases/phase-1-meteors.md) · [Detalhes da fase 2](phases/phase-2-incubation.md) · [Vocabulário e voz (4A)](phases/phase-4-language-voice.md)
+
 ## 1. Meteoro, chegada e impacto
 **Objetivo:** fazer a chegada do simbionte começar com um evento convincente, seguro e diferente por ambiente.
 
@@ -25,6 +27,8 @@ As fases organizam a evolução funcional e criativa do addon. Não são apenas 
 **Implementado inicialmente na 1.6.43:** novos impactos geram `ss:meteor_core` no lugar de criar imediatamente as gosmas. O núcleo mantém espécie, estado previsto, bioma, progresso e intenção de liberação em propriedades persistentes. A sequência começa selada, passa por despertar e atividade metabólica, e chega a pronta. O tempo-base é 6.000 ticks (cerca de cinco minutos de tempo de jogo a 20 ticks por segundo); o bioma ajusta a velocidade. O progresso só avança enquanto a entidade está carregada e sendo processada, então descarregar a região pausa a incubação em vez de conceder progresso offline. A liberação é at-most-once: uma tag exclusiva permite reconhecer o simbionte já criado; resultado incerto não gera uma segunda gosma. O comando de investigação informa perfil, estágio, progresso e estado previsto.
 
 **Ainda falta nesta fase:** aprofundar condições ambientais reais (luz, temperatura, água e exposição), interação do jogador com o núcleo, reações e sinais visuais/sonoros por estágio, regras de falha/interrupção, manutenção de núcleos órfãos, limites de quantidade por mundo e integração completa com a fase livre. A aparência atual usa provisoriamente a geometria compactada da gosma existente; a identidade visual definitiva poderá ser refinada quando os modelos de referência estiverem disponíveis.
+
+**Testes da 1.6.43:** 167 testes Node aprovados, 70 arquivos JS/MJS, 35 JSONs e 147/147 caminhos de áudio; patch reproduzido sobre a fonte limpa 1.6.42, com 559 arquivos comparados e zero diferenças. Testes no motor Bedrock permanecem pendentes.
 
 **Estado:** em andamento. A 1.6.43 é a primeira implementação funcional do ciclo persistente, não a conclusão da fase.
 
