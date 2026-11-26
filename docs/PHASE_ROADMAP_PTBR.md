@@ -2,49 +2,45 @@
 
 As fases organizam a evolução funcional e criativa do addon. Não são apenas etapas de programação: incluem IA, biologia, aparência, diálogos, vocabulário, direção vocal, áudio, conteúdo e integração.
 
-[Detalhes da fase 1](phases/phase-1-meteors.md) · [Detalhes da fase 2](phases/phase-2-incubation.md) · [Vocabulário e voz (4A)](phases/phase-4-language-voice.md)
-
 ## 1. Meteoro, chegada e impacto
-**Objetivo:** fazer a chegada do simbionte começar com um evento convincente, seguro e diferente por ambiente.
+**Objetivo:** fazer a chegada do simbionte começar com um evento convincente, adaptado ao ambiente e seguro para o mundo.
 
-**O que será melhorado:** perfil real do bioma; queda e efeitos visuais; impacto em terreno seco, árvores, encostas e água; cratera irregular; fragmentos; proteção de construções; revalidação do local; geração em lotes; persistência; diagnóstico e recuperação de falhas.
+**Implementação concluída até 1.6.42:** perfis de bioma e terreno; crateras adaptativas; inspeção de água, árvores e encostas; proteção persistente de construções; geração em lotes; diário de impacto; retomada idempotente por coluna; bloqueio seguro em falhas; payload por entrada; tags de recuperação; confirmação de identidade, estado e espécie visual da gosma. Os impactos cancelam quando a segurança da área não pode ser confirmada.
 
-**Já avançou:** 1.6.29–1.6.35 aprimoraram perfis ambientais, crateras, água, árvores, leitura limitada de blocos e agendamento por lotes. A 1.6.36 implementou uma trava persistente global quando a capacidade de marcas de construção se esgota, em vez de descartar proteções antigas. A 1.6.39 passou a impedir a liberação de fragmentos/simbiontes quando qualquer coluna periférica está incerta ou incompleta; árvores naturais reconhecidas continuam sendo exclusões seguras. A 1.6.40 adicionou um diário persistente por impacto: grava intenções antes de alterar cada coluna, confere os blocos após a escrita, retoma tarefas pendentes, reconhece alterações já aplicadas e não sobrescreve blocos modificados durante a pausa. A 1.6.41 dividiu a liberação final em entradas independentes por fragmento/simbionte, salvou cada tentativa antes do spawn e passou a reconhecer entidades marcadas após falhas de checkpoint; resultados não confirmáveis ficam como incertos e não são repetidos. A 1.6.42 alinhou `ss:state` com a propriedade de componente usada pela IA, validou o índice visual antes da tag de recuperação e migra estados dinâmicos legados de mundos 1.6.41.
-
-**Testes atuais:** 151 testes Node aprovados; 68 arquivos JS/MJS e 33 JSONs verificados; 147/147 referências de áudio. O módulo real de meteoros é exercitado com Script API simulada, incluindo falhas de armazenamento, scheduler, indisponibilidade de coluna, escrita parcial, conflito de bloco, migração de estado, inicialização de entidade e mapeamento exclusivo dos 32 seletores visuais. Isso não substitui execução no motor Bedrock.
-
-**Pendências específicas:** testar no Bedrock real o descarregamento/recarregamento de chunks, reinício do mundo/script, persistência das propriedades dinâmicas, retorno do scheduler e desempenho Android. O estágio de liberação agora é at-most-once por entrada: spawns confirmados por tag são reconhecidos, entradas pendentes continuam, e entradas sem confirmação viram `uncertain` sem repetição automática. Ainda existe uma janela entre criar a entidade e aplicar/serializar a tag; um fechamento nessa janela pode deixar uma entrada incerta ou ausente.
+**Testes automatizados:** os módulos de terreno, proteção, recuperação, payload e migração são cobertos por testes Node com mocks da Script API. A bateria base da 1.6.42 tinha 151 testes aprovados. A validação do motor Bedrock (chunks, reinício real, renderização, efeitos, áudio e desempenho Android) continua pendente.
 
 **Pendência externa, não bloqueadora da programação:** teste in-game no Bedrock 1.26.66.1. Esses ensaios exigem o próprio Minecraft e um dispositivo capaz de executá-lo; não serão tratados como impedimento para desenvolver as fases seguintes. A trava persistente por saturação da proteção de construções permanece como salvaguarda conservadora: quando o limite é atingido, novos meteoros são bloqueados em vez de descartar proteção antiga. Um procedimento de manutenção/auditoria para reverter essa trava pode ser desenvolvido separadamente.
 
 **Estado:** implementação da fase 1 concluída para fins de avanço do projeto; validação de runtime documentada como pendente externa.
 
 ## 2. Núcleo do meteoro e incubação
-**Objetivo:** o impacto não libera todas as gosmas imediatamente. O fragmento/núcleo passa por estágios antes de liberar um organismo.
+**Objetivo:** o meteoro não libera a gosma imediatamente. Ele deixa um núcleo persistente que passa por etapas, amadurece e só então libera um simbionte.
 
-**O que será melhorado:** fragmento intacto, núcleo exposto, núcleo ativo, incubação e liberação; progresso persistente; tempo e condições ambientais; reação ao terreno, temperatura e água; pausa segura em áreas descarregadas; recuperação após fechar/reabrir o mundo; prevenção de núcleos duplicados.
+**Implementado na 1.6.43:** novos impactos criaram núcleos persistentes como entidade `ss:meteor_core`, com estágios e liberação at-most-once. Esse formato continua sendo lido para compatibilidade com mundos existentes.
 
-**Implementado inicialmente na 1.6.43:** novos impactos geram `ss:meteor_core` no lugar de criar imediatamente as gosmas. O núcleo mantém espécie, estado previsto, bioma, progresso e intenção de liberação em propriedades persistentes. A sequência começa selada, passa por despertar e atividade metabólica, e chega a pronta. O tempo-base é 6.000 ticks (cerca de cinco minutos de tempo de jogo a 20 ticks por segundo); o bioma ajusta a velocidade. O progresso só avança enquanto a entidade está carregada e sendo processada, então descarregar a região pausa a incubação em vez de conceder progresso offline. A liberação é at-most-once: uma tag exclusiva permite reconhecer o simbionte já criado; resultado incerto não gera uma segunda gosma. O comando de investigação informa perfil, estágio, progresso e estado previsto.
+**Implementado na 1.6.44:** novos impactos deixam um **bloco-núcleo verdadeiro**, `ss:meteor_core_block`, com dados individuais salvos no próprio bloco. O bloco tem estágios selado, despertando, ativo, pronto, liberado e incerto; executa um tick nativo a cada 20 ticks, guarda progresso/espécie/estado/ambiente/identidade e é registrado em um índice do mundo para diagnóstico, inclusive de chunks descarregados. Cada bloco respeita o limite de 1 KB de propriedades dinâmicas; o inicializador confere o tamanho antes de registrar o núcleo. O núcleo não é empurrado por pistões.
 
-**Ainda falta nesta fase:** aprofundar condições ambientais reais (luz, temperatura, água e exposição), interação do jogador com o núcleo, reações e sinais visuais/sonoros por estágio, regras de falha/interrupção, manutenção de núcleos órfãos, limites de quantidade por mundo e integração completa com a fase livre. A aparência atual usa provisoriamente a geometria compactada da gosma existente; a identidade visual definitiva poderá ser refinada quando os modelos de referência estiverem disponíveis.
+**Investigação do jogador:** botão direito no PC ou toque no bloco no celular chama `onPlayerInteract` do componente do próprio núcleo. A resposta mostra espécie prevista, estado biológico, estágio, porcentagem, ambiente de origem e situação da liberação. Há cooldown de dois segundos por jogador/núcleo para evitar spam. Investigar é somente informativo e não acelera a incubação. `/scriptevent ss:investigate` e o botão administrativo continuam disponíveis como diagnóstico geral/compatibilidade; não são necessários para interagir com um núcleo.
 
-**Testes da 1.6.43:** 167 testes Node aprovados, 70 arquivos JS/MJS, 35 JSONs e 147/147 caminhos de áudio; patch reproduzido sobre a fonte limpa 1.6.42, com 559 arquivos comparados e zero diferenças. Testes no motor Bedrock permanecem pendentes.
+**Liberação:** ao chegar ao estágio pronto, o bloco grava a intenção, gera a entidade livre `ss:symbiote` com espécie/estado/identidade previstos, confirma os dados essenciais e marca a entidade com tag exclusiva. Quando tudo é confirmado, o bloco desaparece; se a confirmação falha, o núcleo permanece como incerto, sem duplicar a gosma.
 
-**Estado:** em andamento. A 1.6.43 é a primeira implementação funcional do ciclo persistente, não a conclusão da fase.
+**Ainda falta nesta fase:** aprofundar condições ambientais reais (luz, temperatura, água e exposição), interações biológicas além da análise, reações e sinais próprios de cada estágio, regras de dano/falha e recuperação, manutenção de núcleos órfãos, limites de núcleos por mundo e integração completa com a fase livre. As texturas atuais são um primeiro visual pixel-art do bloco; o refinamento visual final ainda será feito.
+
+**Estado:** em andamento. A 1.6.44 substitui a entidade parada por um bloco-núcleo interativo para novos impactos; a fase 2 ainda não está concluída.
 
 ## 3. Nascimento e fase livre da gosma
 **Objetivo:** garantir que a forma livre seja a gosma rasteira/autônoma, não Venom humanoide.
 
 **O que será melhorado:** despertar; deslocamento no chão; exploração; esconderijo; fuga; curiosidade; aproximação contextual; maturidade; repouso, observação, investigação e busca. A identidade da gosma permanece separada da entidade humanoide `ss:venom`.
 
-**Estado:** parcialmente implementada. Já existe entidade livre, estados e busca autônoma; falta conectar com a incubação e ampliar robustez.
+**Estado:** parcialmente implementada. Já existe entidade livre, estados e busca autônoma; a fase 2 conectará o nascimento ao núcleo incubado.
 
 ## 4. Inteligência, personalidade, vocabulário e voz
-**Objetivo:** cada simbionte deve parecer um indivíduo com decisões coerentes e lembranças próprias.
+**Objetivo:** cada simbionte deve parecer um indivíduo com decisões coerentes, lembranças próprias e uma identidade verbal reconhecível.
 
 **O que será melhorado:** prioridades contextuais; percepção de ameaças e oportunidades; personalidade individual; memória de experiências e hospedeiros; confiança/conflito; diálogos menos repetitivos; decisões influenciadas por fome, medo, energia e vínculo. A subetapa 4A — Vocabulário, diálogo e identidade vocal — trata explicitamente da escrita das falas, vocabulário, personalidade verbal, reconhecimento de intenção, direção vocal, áudio, legendas e revisão dentro do Bedrock.
 
-**Estado:** parcialmente implementada em `mind/`, `voice/`, `personality` e `relationships`; precisa de mais simulações, persistência e integração com a fase livre. A base de voz já contém 147 falas sintetizadas em pt-BR e roteamento de áudio mental/externo, mas a revisão de vocabulário e qualidade vocal ainda está pendente. [Plano detalhado da etapa 4A](phases/phase-4-language-voice.md).
+**Estado:** parcialmente implementada em `mind/`, `voice/`, `personality` e `relationships`. A base atual contém 147 falas sintetizadas em pt-BR, roteamento mental/externo e legendas; vocabulário e qualidade vocal ainda precisam de revisão. [Plano detalhado da etapa 4A](docs/phases/phase-4-language-voice.md).
 
 ## 5. Biologia, alimentação, energia e fraquezas
 **Objetivo:** necessidades físicas afetam decisões e sobrevivência, em vez de serem números decorativos.
