@@ -1,83 +1,97 @@
 # Symbiote Spider — roteiro das nove fases
 
-As fases organizam a evolução funcional e criativa do addon. Não são apenas etapas de programação: incluem IA, biologia, aparência, diálogos, vocabulário, direção vocal, áudio, conteúdo e integração.
+Este roteiro combina o estado real do código com o planejamento criativo. A pesquisa de quadrinhos separa fatos publicados, recepção pública/crítica e adaptações para o addon; nada sugerido vira automaticamente cânone.
 
 ## 1. Meteoro, chegada e impacto
-**Objetivo:** fazer a chegada do simbionte começar com um evento convincente, adaptado ao ambiente e seguro para o mundo.
+**Implementado:** perfis de bioma/terreno, cratera adaptativa, inspeção do local, proteção de construções, registro de impacto, retomada idempotente e criação do núcleo.
 
-**Implementação concluída até 1.6.42:** perfis de bioma e terreno; crateras adaptativas; inspeção de água, árvores e encostas; proteção persistente de construções; geração em lotes; diário de impacto; retomada idempotente por coluna; bloqueio seguro em falhas; payload por entrada; tags de recuperação; confirmação de identidade, estado e espécie visual da gosma. Os impactos cancelam quando a segurança da área não pode ser confirmada.
+**Inspiração:** origem extraterrestre em `Secret Wars` #8 e saga do uniforme negro; `Venom` (2018) `Rex` para uma mitologia antiga por trás da espécie.
 
-**Pendência externa, não bloqueadora da programação:** teste in-game no Bedrock 1.26.66.1. Esses ensaios exigem o próprio Minecraft e um dispositivo capaz de executá-lo. A trava persistente por saturação da proteção de construções continua conservadora: quando o limite é atingido, novos meteoros são bloqueados em vez de descartar proteção antiga.
+**Propostas:** assinatura biológica persistente do impacto; sinais locais de que o meteoro está vivo; resíduos e reações ambientais sutis; pistas antigas sem transformar Knull em chefe inicial. O meteoro é uma premissa do addon, não a origem clássica do simbionte nos quadrinhos.
 
-**Estado:** implementação da fase 1 concluída para fins de avanço do projeto; validação de runtime documentada como pendente externa.
+**Estado:** implementação de código concluída; teste no Bedrock real pendente.
 
-## 2. Núcleo do meteoro e incubação
-**Objetivo:** o meteoro não libera a gosma imediatamente. Ele deixa um núcleo persistente que passa por etapas, amadurece e só então libera um simbionte.
+## 2. Núcleo e incubação
+**Implementado:** bloco persistente com dados por núcleo; incubação ambiental; fases visuais; sequência de ruptura; nascimento protegido contra duplicatas; alimentação por fragmentos; proteção contra mineração manual; autorrecuperação básica do índice.
 
-**Base persistente (1.6.43–1.6.44):** entidades-núcleo antigas `ss:meteor_core` continuam compatíveis, mas novos impactos usam o bloco `ss:meteor_core_block`, com propriedades por bloco, índice mundial de coordenadas, tick nativo a cada 20 ticks e investigação por clique/toque. O núcleo mantém espécie, estado previsto, progresso, identidade do impacto e dados da incubação. O armazenamento por bloco é conferido contra o limite de 1 KB; o bloco é imóvel para pistões.
+**Inspiração:** `Lethal Protector` / `Separation Anxiety` para descendência e separação; `Venom` (2018) #3–4 para história ancestral.
 
-**Ambiente dinâmico (1.6.45):** a cada tick nativo, o núcleo consulta o bioma atual e verifica água e fontes de calor ativas nos seis blocos adjacentes. Água próxima aplica fator 0,65; fonte de calor próxima aplica fator 1,12. O modificador do bioma continua ativo, e o fator final é limitado entre 0,35 e 1,5. O nível de luz é registrado e mostrado ao investigar, mas não altera o progresso nesta versão. A taxa é recalculada enquanto o chunk está carregado; descarregar o chunk pausa o ciclo.
+**Propostas:** predisposição individual persistida; traços herdados com variação; estímulos que alterem energia/estabilidade sem pular maturação; sinais compreensíveis de eventos biológicos raros.
 
-**Visual e nascimento (1.6.45):** a mesma geometria de bloco é mantida; as texturas progressivas deixam as fissuras mais evidentes e o brilho do núcleo aumenta por estágio. Ao atingir 100%, passa por `ready` e `rupturing`; a sequência leva cerca de três segundos até a liberação. A gosma `ss:symbiote` só aparece no final, após a confirmação persistente, mantendo a proteção contra duplicatas. O brilho máximo foi limitado a 7 para evitar interferir com o limiar de iluminação usado pelo jogo para surgimento de mobs hostis.
-
-**Investigação e alimentação direta (1.6.46):** botão direito no PC ou toque no celular chama `onPlayerInteract`. Com a mão vazia ou outro item, a mensagem mostra espécie prevista, estado biológico, etapa, progresso, bioma, água/calor próximos, luminosidade, ritmo, reserva nutritiva e energia de nascimento prevista. Segurando `ss:meteor_fragment`, o jogador pode alimentar o núcleo durante a incubação: cada fragmento acrescenta 8 pontos, até 40. A gosma recebe 65 + reserva de energia inicial, limitada a 100. São necessários no máximo cinco fragmentos. O alimento não acelera o progresso nem reduz a ruptura; não é aceito depois de `ready`. A reserva é persistida e o consumo do inventário é confirmado antes de considerar a operação concluída.
-
-**Limite conhecido:** o núcleo ainda é um bloco cúbico `minecraft:geometry.full_block` com textura 16×16; a referência compartilhada não foi importada como malha 3D. O formato visual mais detalhado continua sendo uma tarefa separada. O nível de luz é registrado, mas temperatura ambiente, exposição solar e condições de iluminação ainda não são variáveis biológicas.
-
-**Ainda falta nesta fase:** estímulos biológicos adicionais além dos fragmentos, reação à destruição/interrupção, recuperação e manutenção de núcleos órfãos/incertos, limites de núcleos por mundo, testes de muitos núcleos simultâneos e validação in-game de persistência, efeitos e desempenho Android. A integração com a fase livre também precisa ser exercitada em mundo real.
-
-**Estado:** em andamento; a 1.6.46 acrescenta alimentação biológica persistente ao núcleo. A fase 2 ainda não está concluída.
+**Estado:** em andamento; 190 testes Node passam; Bedrock real pendente.
 
 ## 3. Nascimento e fase livre da gosma
-**Objetivo:** garantir que a forma livre seja a gosma rasteira/autônoma, não Venom humanoide.
+**Implementado:** `ss:symbiote` livre, movimento rasteiro e base de autonomia; `ss:venom` é forma ligada/manifestada, não o ser que nasce do núcleo.
 
-**O que será melhorado:** despertar; deslocamento no chão; exploração; esconderijo; fuga; curiosidade; aproximação contextual; maturidade; repouso, observação, investigação e busca. A identidade da gosma permanece separada da entidade humanoide `ss:venom`.
+**Inspiração:** Klyntar como seres sencientes e empáticos, não só trajes; objetivo próprio do Venom em `Lethal Protector`.
 
-**Estado:** parcialmente implementada. Já existe entidade livre, estados e busca autônoma; a fase 2 conecta o nascimento ao núcleo incubado.
+**Propostas:** explorar antes de escolher hospedeiro; curiosidade, medo, fome, repouso e proteção como prioridades concorrentes; reconhecimento do jogador que cuidou do núcleo, sem vínculo automático; buscar abrigo quando debilitado.
 
-## 4. Inteligência, personalidade, vocabulário e voz
-**Objetivo:** cada simbionte deve parecer um indivíduo com decisões coerentes, lembranças próprias e uma identidade verbal reconhecível.
+## 4. Inteligência, personalidade, memória e voz
+**Implementado:** camadas de decisão, memória, relações, personalidade e voz; 147 falas sintetizadas em pt-BR.
 
-**O que será melhorado:** prioridades contextuais; percepção de ameaças e oportunidades; personalidade individual; memória de experiências e hospedeiros; confiança/conflito; diálogos menos repetitivos; decisões influenciadas por fome, medo, energia e vínculo. A subetapa 4A trata escrita, vocabulário, personalidade verbal, reconhecimento de intenção, direção vocal, áudio, legendas e revisão no Bedrock.
+**Inspiração:** dualidade de Eddie e simbionte, vínculo/histórico de `Absolute Carnage`, legado e identidade na fase de Al Ewing/Ram V.
 
-**Estado:** parcialmente implementada em `mind/`, `voice/`, `personality` e `relationships`; base com 147 falas sintetizadas em pt-BR. Vocabulário e qualidade vocal ainda precisam de revisão.
+**Propostas:** voz individual por perfil; memória episódica que afete decisões; vocabulário que mude gradualmente; reconhecer quem alimentou, ameaçou, protegeu ou rejeitou; comunicação não verbal para estados importantes; reduzir falas repetidas sem estado que as justifique.
 
 ## 5. Biologia, alimentação, energia e fraquezas
-**Objetivo:** necessidades físicas afetam decisões e sobrevivência, em vez de serem números decorativos.
+**Implementado:** fome, energia, descanso e exposição parcialmente modelados; reserva nutritiva do núcleo já transfere energia ao recém-nascido.
 
-**O que será melhorado:** fome, energia, descanso, exposição, recuperação e maturidade; tipos de alimento; prioridades quando debilitado; deterioração por exposição prolongada ao fogo; fraqueza a estímulos sonoros, incluindo sinos e ataque sônico do Warden. Som deve repelir/forçar afastamento ou separação, não matar por si só.
+**Inspiração:** vulnerabilidade sônica de Peter e metabolismo/fome em histórias de Venom; fogo/calor é recorrente em guias e histórias, mas varia por simbionte.
 
-**Estado:** alimentação, energia, descanso e exposição já existem parcialmente; fraquezas de fogo e som precisam ser formalizadas, testadas e conectadas ao ciclo.
+**Propostas:** exposição a fogo acumulativa com recuo e perda de coesão; sino como estímulo sonoro detectável; pulso sônico do Warden como perturbação intensa que empurra/desorganiza ou pode separar, sem matar por padrão; repouso e recuperação; resistência aprendida limitada.
 
 ## 6. Busca, avaliação e compatibilidade do hospedeiro
-**Objetivo:** o simbionte não escolhe simplesmente a criatura mais próxima.
+**Implementado:** registro de hospedeiros, cálculo inicial de compatibilidade, força e preferências.
 
-**O que será melhorado:** identificar jogadores, aldeões, animais e mobs suportados; avaliar espécie, saúde, força, resistência, tamanho, comportamento e compatibilidade; ponderar preferências; considerar perigo, oportunidade e tentativas anteriores; hospedeiro forte aumenta potencial do simbionte com limites e equilíbrio.
+**Inspiração:** Agent Venom/Flash como parceria disciplinada, além da ideia Marvel de vínculo empático Klyntar-hospedeiro.
 
-**Estado:** parcialmente implementada em `biology/`, `host_registry` e `survival/lifecycle.js`; precisa ampliar cobertura e validar combinações.
+**Propostas:** avaliar força e saúde separadas de compatibilidade; considerar espécie, comportamento, estabilidade e contexto; aprender com rejeições; permitir preferência por animais/mobs; explicar aproximação, hesitação ou recuo por sinais observáveis.
 
 ## 7. União, rejeição e disputa de controle
-**Objetivo:** o vínculo deve ser uma relação biológica e psicológica entre duas vontades.
+**Implementado:** cálculo de compatibilidade, registro de tentativas, conflito/controle involuntário contextual.
 
-**O que será melhorado:** contato, tentativa, união e estabilização; compatibilidade alta/média/baixa; esforço fisiológico; risco de rejeição; disputa de controle; manipulação; controle involuntário contextual; separação forçada. Compatibilidade não significa obediência automática.
+**Inspiração:** influência gradual do traje sobre Peter; aliança Eddie-simbionte em `Amazing Spider-Man` #300; separação e ambivalência em `Separation Anxiety`.
 
-**Estado:** parcialmente implementada com cálculo de compatibilidade, registro de tentativas, disputa de controle e controle involuntário; precisa de integração com incubação/maturidade e testes longos.
+**Propostas:** contato → tentativa → adaptação → estabilização; duas vontades persistentes; influência gradual e resistência; compatibilidade reduz conflito mas não elimina divergência; separação guarda memória e pode afetar reencontro.
 
 ## 8. Manifestação no hospedeiro e habilidades
-**Objetivo:** a presença do simbionte se manifesta corretamente sem criar um Venom independente andando pelo mundo.
+**Implementado:** `ss:venom` como apresentação vinculada, com modelo, animações, itens, habilidades e cooldowns.
 
-**O que será melhorado:** apresentação vinculada ao hospedeiro; alternância entre forma interna/manifestada; aparência e animações; habilidades e itens; cooldowns; combate contextual; efeitos das fraquezas; separação/retorno visual.
+**Inspiração:** `Lethal Protector` para proteção física; Agent Venom para uso tático; `King in Black` para possibilidades avançadas de escala e manifestação.
 
-**Estado:** parcialmente implementada; itens, modelo/animações e apresentação do vínculo já existem, com ampliação de testes pendente.
+**Propostas:** manifestação parcial (braços, olhos, mandíbula, escudo/placas/filamentos); habilidades com custo energético; conjunto variável conforme perfil e estabilidade do vínculo; formas cósmicas somente para evolução avançada. Nenhum Venom humanoide independente nasce do núcleo.
 
-## 9. Relação de longo prazo, evolução e ciclo completo
-**Objetivo:** o vínculo continua tendo consequências e memória ao longo de muitas sessões.
+## 9. Relação longa, evolução e ciclo completo
+**Implementado:** memória de relacionamento, histórico e identidade persistente em desenvolvimento.
 
-**O que será melhorado:** evolução individual; relação que muda conforme tratamento; histórico de hospedeiros; separação e reencontro; reconhecimento do antigo hospedeiro; identidade/estado ao descarregar e recarregar entidades; recuperação de dados corrompidos; migração; prevenção de duplicatas; fechar o ciclo entre núcleo, gosma livre, hospedeiro, separação e retorno.
+**Inspiração:** codices e rastros de antigos hospedeiros em `Absolute Carnage`; hive-mind em `King in Black`; herança e identidade em `Venom` (2021–24).
 
-**Estado:** parcialmente implementada; precisa de testes longos e integração final.
+**Propostas:** memória resumida de hospedeiros; evolução baseada em experiências; reconhecer antigos hospedeiros; herança de traços sem clones; rastros raros de memória coletiva, sem omniscência global; ciclo núcleo → gosma → hospedeiro → separação → evolução/descendência.
 
----
+## Seleção de histórias e recepção
+Notas do ComicBookRoundUp consultadas em 26/11/2026: `Venom` (2018) 8,2 críticos/8,5 leitores (300/1.825 avaliações); `Absolute Carnage` 7,7/7,9 (67/322); `King in Black` 7,9/8,0 (68/328); `Venom` (2021) 7,7/8,4 (147/1.168); `Venom` (2011) 7,8/7,6 (216/145); `Lethal Protector` 8,4 leitores (48; sem nota crítica na página). Agregadores são indícios com viés e amostras diferentes, não uma verdade absoluta.
 
-## Regra de avanço
-Uma fase pode avançar quando a implementação e os testes automatizados disponíveis cobrem seu objetivo e os riscos externos estão claramente documentados. Teste no Bedrock real é obrigatório antes de declarar runtime validado ou addon pronto para uso público, mas não bloqueia a programação seguinte quando o dispositivo de teste não está disponível. Simulação Node nunca será descrita como teste real do jogo.
+## Ordem de implementação
+1. Fechar persistência/recuperação da fase 2.
+2. Completar autonomia e comportamento contextual da fase 3.
+3. Refinar memória, decisão e voz da fase 4.
+4. Conectar fome/fogo/som à sobrevivência e aos vínculos na fase 5.
+5. Ampliar busca e compatibilidade das fases 6–7 em conjunto.
+6. Refinar manifestação e habilidades da fase 8.
+7. Concluir linhagem, memória e ciclo longo na fase 9.
+
+## Fontes principais
+- Marvel, Peter Parker in comics: https://www.marvel.com/characters/spider-man-peter-parker/in-comics
+- Marvel, Eddie Brock reading list / ASM #300: https://share.marvel.com/comics/discover/713/venom-eddie-brock
+- Marvel, Klyntar and symbiotes: https://www.marvel.com/articles/comics/a-complete-guide-to-marvel-s-galactic-empires
+- Marvel, Flash Thompson / Agent Venom: https://www.marvel.com/characters/flash-thompson
+- Marvel, Separation Anxiety #1: https://www.marvel.com/comics/issue/62594/venom_separation_anxiety_1994_1
+- ComicBookRoundUp, Venom 2018: https://comicbookroundup.com/comic-books/reviews/marvel-comics/venom-%282018%29
+- ComicBookRoundUp, Absolute Carnage: https://comicbookroundup.com/comic-books/reviews/marvel-comics/absolute-carnage-%282019%29
+- ComicBookRoundUp, King in Black: https://comicbookroundup.com/comic-books/reviews/marvel-comics/king-in-black
+- ComicBookRoundUp, Venom 2021: https://comicbookroundup.com/comic-books/reviews/marvel-comics/venom-%282021%29
+- ComicBookRoundUp, Venom 2011: https://comicbookroundup.com/comic-books/reviews/marvel-comics/venom-%282011%29
+- ComicBookRoundUp, Lethal Protector: https://cbru-hreqbehxhzgbatfm.eastus-01.azurewebsites.net/comic-books/reviews/marvel-comics/venom-lethal-protector-%281993%29
+
+As nove fases cobrem o estado atual e as propostas sem copiar páginas, falas ou roteiros protegidos. Testes simulados não serão descritos como validação in-game.
