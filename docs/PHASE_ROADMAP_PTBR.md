@@ -1,6 +1,6 @@
 # Symbiote Spider — roteiro das nove fases
 
-As fases representam a ordem de evolução e integração. Alguns sistemas das fases seguintes já existem parcialmente; a ideia é aprofundá-los e conectá-los, não apagar tudo e recomeçar.
+As fases organizam a evolução funcional e criativa do addon. Não são apenas etapas de programação: incluem IA, biologia, aparência, diálogos, vocabulário, direção vocal, áudio, conteúdo e integração.
 
 ## 1. Meteoro, chegada e impacto
 **Objetivo:** fazer a chegada do simbionte começar com um evento convincente, seguro e diferente por ambiente.
@@ -13,14 +13,20 @@ As fases representam a ordem de evolução e integração. Alguns sistemas das f
 
 **Pendências específicas:** testar no Bedrock real o descarregamento/recarregamento de chunks, reinício do mundo/script, persistência das propriedades dinâmicas, retorno do scheduler e desempenho Android. O estágio de liberação agora é at-most-once por entrada: spawns confirmados por tag são reconhecidos, entradas pendentes continuam, e entradas sem confirmação viram `uncertain` sem repetição automática. Ainda existe uma janela entre criar a entidade e aplicar/serializar a tag; um fechamento nessa janela pode deixar uma entrada incerta ou ausente.
 
-**Estado:** em andamento. A validação real no Bedrock Android 1.26.66.1 continua pendente. A trava global de saturação das marcas de construção é intencional e exige manutenção/auditoria explícita para ser removida.
+**Pendência externa, não bloqueadora da programação:** teste in-game no Bedrock 1.26.66.1. Esses ensaios exigem o próprio Minecraft e um dispositivo capaz de executá-lo; não serão tratados como impedimento para desenvolver as fases seguintes. A trava persistente por saturação da proteção de construções permanece como salvaguarda conservadora: quando o limite é atingido, novos meteoros são bloqueados em vez de descartar proteção antiga. Um procedimento de manutenção/auditoria para reverter essa trava pode ser desenvolvido separadamente.
+
+**Estado:** implementação da fase 1 concluída para fins de avanço do projeto; validação de runtime documentada como pendente externa.
 
 ## 2. Núcleo do meteoro e incubação
 **Objetivo:** o impacto não libera todas as gosmas imediatamente. O fragmento/núcleo passa por estágios antes de liberar um organismo.
 
 **O que será melhorado:** fragmento intacto, núcleo exposto, núcleo ativo, incubação e liberação; progresso persistente; tempo e condições ambientais; reação ao terreno, temperatura e água; pausa segura em áreas descarregadas; recuperação após fechar/reabrir o mundo; prevenção de núcleos duplicados.
 
-**Estado:** não iniciada. Hoje a conclusão do impacto ainda libera entidades `ss:symbiote`; esta fase mudará esse fluxo para uma incubação persistente.
+**Implementado inicialmente na 1.6.43:** novos impactos geram `ss:meteor_core` no lugar de criar imediatamente as gosmas. O núcleo mantém espécie, estado previsto, bioma, progresso e intenção de liberação em propriedades persistentes. A sequência começa selada, passa por despertar e atividade metabólica, e chega a pronta. O tempo-base é 6.000 ticks (cerca de cinco minutos de tempo de jogo a 20 ticks por segundo); o bioma ajusta a velocidade. O progresso só avança enquanto a entidade está carregada e sendo processada, então descarregar a região pausa a incubação em vez de conceder progresso offline. A liberação é at-most-once: uma tag exclusiva permite reconhecer o simbionte já criado; resultado incerto não gera uma segunda gosma. O comando de investigação informa perfil, estágio, progresso e estado previsto.
+
+**Ainda falta nesta fase:** aprofundar condições ambientais reais (luz, temperatura, água e exposição), interação do jogador com o núcleo, reações e sinais visuais/sonoros por estágio, regras de falha/interrupção, manutenção de núcleos órfãos, limites de quantidade por mundo e integração completa com a fase livre. A aparência atual usa provisoriamente a geometria compactada da gosma existente; a identidade visual definitiva poderá ser refinada quando os modelos de referência estiverem disponíveis.
+
+**Estado:** em andamento. A 1.6.43 é a primeira implementação funcional do ciclo persistente, não a conclusão da fase.
 
 ## 3. Nascimento e fase livre da gosma
 **Objetivo:** garantir que a forma livre seja a gosma rasteira/autônoma, não Venom humanoide.
@@ -29,7 +35,7 @@ As fases representam a ordem de evolução e integração. Alguns sistemas das f
 
 **Estado:** parcialmente implementada. Já existe entidade livre, estados e busca autônoma; falta conectar com a incubação e ampliar robustez.
 
-## 4. Inteligência, personalidade e memória
+## 4. Inteligência, personalidade, vocabulário e voz
 **Objetivo:** cada simbionte deve parecer um indivíduo com decisões coerentes e lembranças próprias.
 
 **O que será melhorado:** prioridades contextuais; percepção de ameaças e oportunidades; personalidade individual; memória de experiências e hospedeiros; confiança/conflito; diálogos menos repetitivos; decisões influenciadas por fome, medo, energia e vínculo. A subetapa 4A — Vocabulário, diálogo e identidade vocal — trata explicitamente da escrita das falas, vocabulário, personalidade verbal, reconhecimento de intenção, direção vocal, áudio, legendas e revisão dentro do Bedrock.
@@ -74,4 +80,4 @@ As fases representam a ordem de evolução e integração. Alguns sistemas das f
 ---
 
 ## Regra de avanço
-Uma fase só é considerada concluída depois de testes unitários; simulações normais e extremas; testes de integração entre módulos; verificação de persistência/migração; revisão de recursos preservados; documentação das limitações. Quando possível, também teste dentro do Bedrock Android. Simulação Node não será descrita como teste real do jogo.
+Uma fase pode avançar quando a implementação e os testes automatizados disponíveis cobrem seu objetivo e os riscos externos estão claramente documentados. Teste no Bedrock real é obrigatório antes de declarar runtime validado ou considerar o addon pronto para uso público, mas não bloqueia o desenvolvimento da próxima fase quando o dispositivo de teste não está disponível. Simulação Node nunca será descrita como teste real do jogo.
