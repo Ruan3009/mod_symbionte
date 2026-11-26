@@ -14,19 +14,19 @@ As fases organizam a evolução funcional e criativa do addon. Não são apenas 
 **Estado:** implementação da fase 1 concluída para fins de avanço do projeto; validação de runtime documentada como pendente externa.
 
 ## 2. Núcleo do meteoro e incubação
-**Objetivo:** o meteoro não libera a gosma imediatamente. Ele deixa um núcleo persistente que passa por etapas, amadurece e só então libera um simbionte.
+**Objetivo:** o meteoro deixa um núcleo persistente que amadurece em etapas e só então libera a gosma livre.
 
-**Implementado na 1.6.43:** novos impactos criaram núcleos persistentes como entidade `ss:meteor_core`, com estágios e liberação at-most-once. Esse formato continua sendo lido para compatibilidade com mundos existentes.
+**Base persistente (1.6.43–1.6.44):** entidades-núcleo antigas `ss:meteor_core` continuam compatíveis, mas novos impactos usam `ss:meteor_core_block`, com propriedades individuais, índice mundial, tick nativo a cada 20 ticks e interação por clique/toque. Espécie, estado, progresso e intenção de nascimento ficam guardados no bloco; armazenamento é limitado a 1 KB e o bloco não é movido por pistões.
 
-**Implementado na 1.6.44:** novos impactos deixam um **bloco-núcleo verdadeiro**, `ss:meteor_core_block`, com dados individuais salvos no próprio bloco. O bloco tem estágios selado, despertando, ativo, pronto, liberado e incerto; executa um tick nativo a cada 20 ticks, guarda progresso/espécie/estado/ambiente/identidade e é registrado em um índice do mundo para diagnóstico, inclusive de chunks descarregados. Cada bloco respeita o limite de 1 KB de propriedades dinâmicas; o inicializador confere o tamanho antes de registrar o núcleo. O núcleo não é empurrado por pistões.
+**Ambiente dinâmico (1.6.45):** a cada tick, o núcleo consulta o bioma atual e verifica água líquida e fontes ativas de calor nos seis blocos adjacentes. Água aplica fator 0,65; calor próximo aplica 1,12. O modificador de bioma continua ativo e a taxa final fica limitada entre 0,35 e 1,5. A luz é registrada para análise, mas não modifica o ritmo. O progresso pausa quando o chunk não está carregado.
 
-**Investigação do jogador:** botão direito no PC ou toque no bloco no celular chama `onPlayerInteract` do componente do próprio núcleo. A resposta mostra espécie prevista, estado biológico, estágio, porcentagem, ambiente de origem e situação da liberação. Há cooldown de dois segundos por jogador/núcleo para evitar spam. Investigar é somente informativo e não acelera a incubação. `/scriptevent ss:investigate` e o botão administrativo continuam disponíveis como diagnóstico geral/compatibilidade; não são necessários para interagir com um núcleo.
+**Visual e nascimento (1.6.45):** a mesma forma cúbica é mantida, com fissuras e brilho crescentes por textura/estágio. Ao atingir 100%, passa por `ready` e `rupturing`; cerca de três segundos depois, libera `ss:symbiote`. A liberação continua protegida contra duplicatas. O brilho máximo é 7 para não alterar regras de surgimento de mobs hostis.
 
-**Liberação:** ao chegar ao estágio pronto, o bloco grava a intenção, gera a entidade livre `ss:symbiote` com espécie/estado/identidade previstos, confirma os dados essenciais e marca a entidade com tag exclusiva. Quando tudo é confirmado, o bloco desaparece; se a confirmação falha, o núcleo permanece como incerto, sem duplicar a gosma.
+**Limite conhecido:** ainda usa `minecraft:geometry.full_block` e textura 16×16. A malha 3D da referência externa não foi importada. O nível de luz é registrado, não usado como variável de incubação; fontes de calor são apenas blocos adjacentes reconhecidos, não uma simulação térmica completa.
 
-**Ainda falta nesta fase:** aprofundar condições ambientais reais (luz, temperatura, água e exposição), interações biológicas além da análise, reações e sinais próprios de cada estágio, regras de dano/falha e recuperação, manutenção de núcleos órfãos, limites de núcleos por mundo e integração completa com a fase livre. As texturas atuais são um primeiro visual pixel-art do bloco; o refinamento visual final ainda será feito.
+**Ainda falta:** alimentação/estímulos, reação a dano e exposição a fogo/som, recuperação de núcleos órfãos/incertos, limite de núcleos por mundo, testes com muitos núcleos, reinício/multiplayer e validação in-game da persistência, dos efeitos e do desempenho Android.
 
-**Estado:** em andamento. A 1.6.44 substitui a entidade parada por um bloco-núcleo interativo para novos impactos; a fase 2 ainda não está concluída.
+**Estado:** em andamento; a 1.6.45 aprofunda ambiente e ruptura, mas não declara a fase 2 concluída.
 
 ## 3. Nascimento e fase livre da gosma
 **Objetivo:** garantir que a forma livre seja a gosma rasteira/autônoma, não Venom humanoide.
