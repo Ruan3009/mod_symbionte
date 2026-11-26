@@ -14,18 +14,21 @@ Este roteiro combina o estado real do código com o planejamento criativo. A pes
 ## 2. Núcleo e incubação
 **Implementado:** bloco persistente com dados por núcleo; incubação ambiental; fases visuais e ruptura; nascimento protegido contra duplicatas; alimentação por fragmentos; proteção contra mineração; autorrecuperação do índice e reconciliação administrativa restrita.
 
-**Inspiração:** `Lethal Protector` / `Separation Anxiety` para descendência e separação; `Venom` (2018) #3–4 para história ancestral.
+**Inspiração:** Lethal Protector / Separation Anxiety para descendência e separação; Venom (2018) #3–4 para história ancestral.
 
-**Alimentação/interação (1.6.46–1.6.49):** cada `ss:meteor_fragment` acrescenta 8 pontos à reserva, até 40, transferidos como energia inicial da gosma (`min(100, 65 + reserva)`). Alimentar não acelera a maturação. Clique/toque direto investiga, alimenta ou solicita reconciliação administrativa; a 1.6.49 corrigiu o callback real. O Controle Symbiote do Criativo só repara falhas específicas do índice, preserva backup corrompido e nunca repete spawn incerto.
+**Alimentação e interação (1.6.46–1.6.49):** cada ss:meteor_fragment soma 8 de reserva, até 40, transferida para energia inicial da gosma (min(100, 65 + reserva)). O fragmento não acelera a maturação. Clique/toque investiga ou alimenta; Controle Symbiote no Criativo solicita reconciliação restrita. O diário individual e seu índice têm rollback em falha; nascimento já tentado nunca é repetido às cegas.
 
-**Reação embrionária a fogo e som (1.6.50):** chama ativa adjacente soma 22 pontos de exposição por segundo; aos 100, o núcleo fica `sterile` permanentemente, escurece e nunca libera gosma. Sem chama, a exposição cai 1,5/s; lava, magma e temperatura isolados não contam. Sino manual soma 14; Sonic Boom do Warden que atinge entidade próxima soma 40. A perturbação decai 0,35/s e, a partir de 28, pausa incubação e ruptura; a partir de 65, é severa. Abaixo de 28 o ciclo retoma do progresso/temporizador salvo. Som não mata o embrião nem antecipa o nascimento.
+**Fogo e som no embrião (1.6.50):** chama ativa adjacente soma 22 de exposição/s; aos 100 o núcleo vira sterile permanentemente. Lava, magma e temperatura isolada não contam como chama. Sino manual soma 14; Sonic Boom que atinge entidade próxima soma 40. A perturbação decai 0,35/s e, a partir de 28, pausa incubação e ruptura; abaixo do limite retoma o ciclo. Som não mata o embrião nem provoca nascimento prematuro.
 
-**Limite visual:** geometria ainda é `minecraft:geometry.full_block` com texturas 16×16. A malha 3D Void Meteor não foi importada; `sterile` é apenas outro estágio da mesma geometria.
+**Recuperação redundante (1.6.51):** cada núcleo tem snapshot persistente com dimensão, coordenadas, estágio e dados biológicos. Snapshot e índice são gravados transacionalmente com rollback. O Controle Symbiote no Criativo recupera um núcleo removido por explosão/edição externa num raio de 48 blocos, desde que esteja na mesma dimensão, chunk carregado e posição original livre. Não sobrescreve blocos, não reinicia progresso/reserva e não ressuscita núcleos estéreis. Se a liberação já foi tentada, confirma o descendente por token/tag e nunca cria outro.
 
-**Ainda falta:** diagnóstico/exportação avançada do backup; recuperação redundante caso o próprio bloco seja removido por explosão/edição externa; limites e telemetria para muitos núcleos; testes longos de reinício, chunk unload/reload, multiplayer e desempenho Android; importar o modelo Void Meteor; validação in-game.
+**Carga e desempenho (1.6.51):** limite de 256 núcleos por mundo; fila global deduplicada por dimensão/coordenada; até 16 núcleos processados por tick de jogo. O processador busca novamente o bloco por coordenada antes de atuar. Diagnóstico mostra fila, lote máximo, total processado e atraso. Teste com 40 núcleos valida o orçamento, mas não mede FPS Android.
 
-**Estado:** em andamento. A 1.6.50 conecta estresse de chama e som ao embrião sem permitir morte por som ou nascimento prematuro. 218 testes Node passam; Bedrock real pendente.
+**Visual Void Meteor (1.6.51):** geometria geometry.symbiote.meteor_core com oito cuboides grandes, base plana e projeções irregulares; extensão 29×26×29 px. A malha fica igual em todos os estágios. Sete atlas 128×128 alteram apenas texturas: rachaduras roxas e brilho aumentam até a ruptura; sterile apaga o brilho. É uma reconstrução baseada nas três capturas do usuário, não a malha original do Sketchfab.
 
+**Ainda exige:** validação no Bedrock Android; testes de reinício, chunk unload/reload, multiplayer e desempenho com 100–256 núcleos; medição real de colisão/escala; recuperação quando o chunk está descarregado ou a posição está ocupada.
+
+**Estado:** as três prioridades técnicas foram implementadas e testadas automaticamente na 1.6.51. Fase 2 ainda não é considerada validada no jogo real.
 ## 3. Nascimento e fase livre da gosma
 **Implementado:** `ss:symbiote` livre, movimento rasteiro e base de autonomia; `ss:venom` é forma ligada/manifestada, não o ser que nasce do núcleo.
 
@@ -41,16 +44,15 @@ Este roteiro combina o estado real do código com o planejamento criativo. A pes
 **Propostas:** voz individual por perfil; memória episódica que afete decisões; vocabulário que mude gradualmente; reconhecer quem alimentou, ameaçou, protegeu ou rejeitou; comunicação não verbal para estados importantes; reduzir falas repetidas sem estado que as justifique.
 
 ## 5. Biologia, alimentação, energia e fraquezas
-**Implementado:** fome, energia, descanso e exposição; reserva nutritiva do núcleo; fogo letal acumulativo e som como desorientação/expulsão no simbionte vivo.
+**Implementado:** fome, energia, descanso e exposição; reserva nutritiva do núcleo; fogo letal acumulativo e som como desorientação/expulsão no organismo vivo; reação embrionária a fogo e som.
 
-**Inspiração:** fogo/calor e vibrações sônicas são fraquezas clássicas em várias histórias, mas a intensidade varia entre indivíduos e continuidades. Na fase do traje negro, ruído intenso desestabiliza o vínculo e permite a separação.
+**Inspiração:** fogo/calor e vibrações sônicas são fraquezas em várias histórias, mas a intensidade varia entre indivíduos e continuidades. Na fase do traje negro, ruído intenso desestabiliza o vínculo e pode permitir a separação.
 
 **Fogo no organismo vivo (1.6.48):** dano confirmado de chama acumula exposição e dano até a desintegração permanente; lava, magma e temperatura isolados não contam. **Som:** sinos acrescentam perturbação, o Sonic Boom do Warden pesa mais e, no limite, expulsa o simbionte vivo sem matá-lo.
 
-**Reação do embrião (1.6.50):** chama ativa adjacente acumula exposição até esterilizar permanentemente o núcleo; som pausa incubação e ruptura enquanto a perturbação permanece acima do limiar, sem matar o embrião.
+**Reação do embrião (1.6.50):** chama ativa adjacente acumula exposição até esterilizar permanentemente o núcleo; som pausa incubação e ruptura enquanto a perturbação fica acima do limiar, sem matar o embrião.
 
 **Regra de design:** a letalidade permanente do fogo é uma escolha para o addon, aprovada pelo usuário, não uma lei invariável de todas as histórias.
-
 ## 6. Busca, avaliação e compatibilidade do hospedeiro
 **Implementado:** registro de hospedeiros, cálculo inicial de compatibilidade, força e preferências.
 
