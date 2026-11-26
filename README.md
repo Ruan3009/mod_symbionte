@@ -30,4 +30,4 @@ A fase 1 foi fechada no nível de implementação e testes automatizados. Ensaio
 - [Plano da fase 2](docs/phases/phase-2-incubation.md)
 - [Plano de vocabulário e voz (fase 4A)](docs/phases/phase-4-language-voice.md)
 
-Os binários instaláveis e o ZIP-fonte completo são distribuídos separadamente; o repositório GitHub contém documentação e patch incremental codificado, não um espelho integral dos binários. Testes Node e mocks não substituem execução dentro do Minecraft.
+Os binários instaláveis, ZIP-fonte completo e patch binário são distribuídos separadamente desta documentação; o repositório GitHub mantém o roteiro e os relatórios, não um espelho integral dos pacotes. Testes Node e mocks não substituem execução dentro do Minecraft.
