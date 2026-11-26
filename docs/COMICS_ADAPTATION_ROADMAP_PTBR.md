@@ -48,9 +48,9 @@ Priorizei histórias com contribuição real à mitologia dos simbiontes, à psi
 ## Fase 5 — Biologia, energia e fraquezas
 **Base atual:** fome, energia, descanso e exposição parciais; reserva nutritiva na fase 2.
 
-**Referências:** Marvel registra a vulnerabilidade sônica de Peter; calor/fogo aparece em guias e histórias, mas varia entre simbiontes e gerações; `Venom: The Hunger` é uma referência para metabolismo/fome.
+**Referências:** fogo/calor e vibrações sônicas são fraquezas clássicas em várias histórias, embora a intensidade varie entre indivíduos, épocas e continuidades. Na fase clássica do traje negro, ruído intenso desestabiliza a ligação e permite a separação; histórias posteriores mostram variação e resistência maior em alguns indivíduos. `Venom: The Hunger` também serve como referência para metabolismo/fome.
 
-**Ideias:** calor como estresse acumulado, recuo e perda de coesão; sino como estímulo sonoro; Warden como pulso muito intenso que empurra/desorganiza ou separa, não mata automaticamente; descanso e recuperação; resistência aprendida limitada. Não tratar toda exposição como morte instantânea.
+**Regra do addon:** dano de chama confirmado acumula exposição até a desintegração permanente do indivíduo; lava, magma e temperatura isolados não contam. Som acumula desorientação: sinos adicionam perturbação, Sonic Boom do Warden pesa mais e, no limite, expulsa o simbionte vivo do hospedeiro. Som não causa morte direta. A consequência letal do fogo é uma regra de design aprovada pelo usuário, inspirada também pelas representações audiovisuais que ele citou, e não uma lei universal sem exceções dos quadrinhos. O Warden é adaptação Minecraft, não personagem dos quadrinhos.
 
 ## Fase 6 — Busca e compatibilidade
 **Base atual:** registro de hospedeiros, avaliação inicial de compatibilidade, força e preferências.
@@ -103,3 +103,7 @@ Priorizei histórias com contribuição real à mitologia dos simbiontes, à psi
 - ComicBookRoundUp, Lethal Protector: https://cbru-hreqbehxhzgbatfm.eastus-01.azurewebsites.net/comic-books/reviews/marvel-comics/venom-lethal-protector-%281993%29
 
 Notas e avaliações foram observadas em 26/11/2026. Agregadores têm amostras e vieses; não são consenso universal. Nenhum diálogo, página ou roteiro foi reproduzido.
+
+
+## Nota técnica da adaptação
+A documentação está separada por tipo de dano: a API do Bedrock diferencia `fire`, `fireTick`, `campfire`, `soulCampfire`, `lava`, `magma` e `sonicBoom`. A mecânica do addon usa essa distinção para não confundir fogo, calor ambiental e som. A letalidade permanente do fogo é uma escolha para o jogo, não uma afirmação de que todos os simbiontes em todas as histórias têm exatamente o mesmo limite.
