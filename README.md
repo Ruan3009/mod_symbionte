@@ -16,14 +16,14 @@ Repositório de desenvolvimento do addon Symbiote Spider, separado do projeto Ma
 - [Critérios da fase 1](docs/phases/phase-1-meteors.md)
 
 ## Mudança desta versão
-A 1.6.41 divide a liberação final em entradas persistentes independentes por fragmento e simbionte. Cada spawn tem uma intenção gravada antes da chamada; tags exclusivas permitem reconhecer entidades criadas antes de uma falha no checkpoint. Entradas sem confirmação ficam como incertas e não são repetidas às cegas, enquanto as demais pendentes continuam. O diário de terreno da 1.6.40 permanece compatível.
+A 1.6.42 corrige a divergência entre a propriedade dinâmica e a propriedade de componente `ss:state`: agora o estado escolhido para a gosma é o mesmo que a IA lê. A espécie visual também é validada antes da tag de recuperação, as propriedades essenciais são confirmadas e mundos 1.6.41 migram o estado legado.
 
 ## Documentação
-- [Changelog 1.6.41](docs/releases/v1.6.41/CHANGELOG.md)
-- [Relatório QA 1.6.41](docs/releases/v1.6.40/QA_REPORT.md)
-- [Instalação e resumo 1.6.41](docs/releases/v1.6.40/README_PTBR.md)
-- [Artefatos e hashes 1.6.41](docs/releases/v1.6.40/ARTIFACTS.md)
-- [Checksums](docs/releases/v1.6.40/SHA256SUMS.txt)
-- [Patch incremental](patches/v1.6.41_from_v1.6.40/README.md)
+- [Changelog 1.6.42](docs/releases/v1.6.42/CHANGELOG.md)
+- [Relatório QA 1.6.42](docs/releases/v1.6.42/QA_REPORT.md)
+- [Instalação e resumo 1.6.42](docs/releases/v1.6.42/README_PTBR.md)
+- [Artefatos e hashes 1.6.42](docs/releases/v1.6.42/ARTIFACTS.md)
+- [Checksums](docs/releases/v1.6.42/SHA256SUMS.txt)
+- [Patch incremental](patches/v1.6.42_from_v1.6.41/README.md)
 
 Os binários instaláveis e o ZIP-fonte completo são distribuídos separadamente; o repositório GitHub contém documentação e patch incremental codificado, não um espelho integral dos binários. Testes Node e mocks não substituem execução dentro do Minecraft.
