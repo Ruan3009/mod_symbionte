@@ -1,69 +1,41 @@
 # Fase 2 — Núcleo do meteoro e incubação
 
-Status: **em andamento na 1.6.46**.
-
-## Objetivo
-Um impacto deixa um núcleo persistente que amadurece em etapas e só depois libera a gosma livre `ss:symbiote`. A fase inclui identidade biológica, ambiente, aparência, interação, nascimento seguro e recuperação.
+Status: **em andamento na 1.6.47**.
 
 ## Estrutura persistente
-- A 1.6.43 introduziu `ss:meteor_core` como entidade persistente. Essa entidade continua compatível com mundos antigos.
-- Desde a 1.6.44, novos impactos usam `ss:meteor_core_block`, um bloco customizado com `minecraft:block_entity` e propriedades dinâmicas próprias.
-- O bloco conserva ID, perfil/espécie, estado pretendido, ambiente, progresso, duração, intenção de nascimento e status da liberação.
-- Um índice mundial permite listar coordenadas sem varrer todo o mundo. Ele distingue núcleos carregados/descarregados e tem limite de 256 entradas.
-- O armazenamento por bloco é conferido contra 1 KB. O bloco é imóvel para pistões.
-- O componente nativo `minecraft:tick` chama a lógica a cada 20 ticks. O progresso pausa quando o chunk não está sendo processado.
+- A 1.6.43 introduziu a entidade legada `ss:meteor_core`; mundos antigos continuam compatíveis.
+- A 1.6.44 fez novos impactos criarem `ss:meteor_core_block`, com propriedades dinâmicas individuais, tick nativo a cada 20 ticks e índice mundial de coordenadas (limite 256).
+- O bloco registra identidade do impacto, perfil/espécie, estado pretendido, progresso, ambiente, intenção de liberação e dados de recuperação. O armazenamento por bloco é conferido contra 1 KB.
+- O progresso pausa quando o chunk não está sendo processado. O bloco é imóvel para pistões.
 
-## Ambiente atual — 1.6.45 (mantido na 1.6.46)
-- Bioma atual consultado a cada tick.
-- Água líquida nos seis blocos adjacentes: fator **0,65**.
-- Fonte ativa de calor nos seis blocos adjacentes: fator **1,12**.
-- O modificador do bioma continua aplicado; a taxa final fica limitada entre **0,35 e 1,5**.
-- O nível de luz é salvo e exibido na investigação, mas **não altera o ritmo** nesta versão.
-- O progresso pausa enquanto o chunk não está sendo processado.
-- Não é uma simulação térmica completa: a detecção usa blocos de calor reconhecidos, não graus de temperatura ou exposição solar.
+## Ambiente, estágios e nascimento — 1.6.45
+- Consulta bioma, água e fontes reconhecidas de calor nos seis blocos adjacentes. Água próxima aplica fator 0,65; calor ativo próximo aplica 1,12. Com o perfil do bioma, a taxa final fica limitada entre 0,35 e 1,5.
+- A luz é registrada e exibida na análise, mas não altera o ritmo. Não é uma simulação térmica completa.
+- Estágios: `sealed → awakening → active → ready → rupturing → released`; `uncertain` é o estado conservador para falhas não resolvidas.
+- A ruptura leva aproximadamente 60 ticks (três segundos); `ss:symbiote` só nasce no final, depois da intenção persistida e confirmação para evitar duplicatas.
+- A forma ainda usa `minecraft:geometry.full_block` e textura 16×16. O modelo 3D Void Meteor continua pendente.
 
-## Aparência e nascimento — 1.6.45 (mantidos na 1.6.46)
-A mesma forma é mantida. As texturas por estágio aumentam a presença das fissuras e do brilho. A sequência é `sealed → awakening → active → ready → rupturing → released`; `uncertain` é um estado de segurança.
+## Alimentação — 1.6.46
+- Com `ss:meteor_fragment` na mão, o jogador pode alimentar o núcleo durante a incubação.
+- Cada fragmento adiciona 8 pontos a `ss:core_nutrient_reserve`, até 40.
+- A gosma nasce com `min(100, 65 + reserva)`.
+- Isso não altera progresso, taxa ambiental nem tempo de ruptura. Núcleos prontos, rompendo, liberados ou incertos recusam fragmentos.
+- A reserva é persistente e o consumo do inventário é verificado; falhas tentam reverter a operação.
+- Mão vazia/outro item preserva a investigação normal por botão direito no PC ou toque no celular.
 
-Ao atingir 100%, o núcleo passa por aproximadamente três segundos de ruptura antes da liberação da gosma. O brilho por estágio fica limitado a 7.
+## Integridade e recuperação básica — 1.6.47
+- `world.beforeEvents.playerBreakBlock` cancela mineração manual de `ss:meteor_core_block`; a ação avisa o jogador. Blocos comuns não são afetados.
+- A cada tick, se o núcleo existir mas sua entrada estiver ausente, o sistema tenta reindexar sem alterar progresso, estágio ou reserva.
+- Se o índice estiver malformado, inacessível ou cheio, o núcleo passa para `uncertain`. As propriedades biológicas permanecem no bloco; não há exclusão automática nem nova liberação às cegas.
 
-**Limite de modelo:** ainda usa `minecraft:geometry.full_block` e textura pixel-art 16×16. A malha 3D da referência externa não foi importada.
-
-## Alimentação biológica — 1.6.46
-- Interagir segurando `ss:meteor_fragment` oferece um fragmento ao núcleo durante a incubação.
-- Cada fragmento acrescenta **8 pontos** a `ss:core_nutrient_reserve`, com teto de **40**.
-- A energia inicial da gosma é `min(100, 65 + reserva)`: sem fragmentos, 65; com cinco, 100.
-- A alimentação não muda o progresso, a taxa ambiental ou os 60 ticks (aprox. 3 segundos) de ruptura.
-- Núcleos `ready`, `rupturing`, `released` ou `uncertain` recusam fragmentos.
-- Reserva e atualização do inventário são verificadas; falhas tentam reverter a operação. Dados inconsistentes levam a `uncertain` sem conceder alimento.
-- Com a mão vazia ou outro item, a interação normal continua investigando e agora informa reserva e energia prevista ao nascer.
-- Cooldown de 10 ticks por jogador/núcleo para evitar consumo repetido por botão pressionado.
-
-## Investigação direta
-- Botão direito no PC ou toque no celular chama `onPlayerInteract`.
-- A mensagem mostra espécie/estado previstos, estágio, progresso, bioma, água/calor, luz, ritmo, reserva nutritiva e energia estimada.
-- Cooldown de dois segundos por jogador/núcleo para investigação.
-- A investigação não consome itens nem acelera a incubação.
-- `/scriptevent ss:investigate` e painel administrativo continuam como diagnóstico geral.
-
-## Liberação e compatibilidade
-A intenção de liberação é persistida antes do spawn. A gosma livre recebe espécie, identidade e estado previstos. Confirmação e tag exclusiva evitam duplicatas em falhas de checkpoint. Quando não é possível confirmar o nascimento, o núcleo vira `uncertain`; a liberação não é repetida às cegas.
-
-## Ainda falta desenvolver
-1. Estímulos biológicos adicionais e respostas contextualizadas além da alimentação por fragmentos.
-2. Reação a dano, fogo e som, além de destruição/interrupção do núcleo.
-3. Recuperação de núcleos órfãos/incertos sem apagar dados automaticamente.
-4. Limite e comportamento com muitos núcleos simultâneos.
-5. Testes de reinício, descarregamento/recarregamento de chunks, multiplayer e desempenho Android.
-6. Validação in-game de toque/interação, inventário, persistência, efeitos e nascimento da gosma.
-7. Refinamento do modelo 3D se a referência visual for adotada.
-
-## Regras de segurança
-- Nenhuma gosma nasce antes de `ready` e da sequência `rupturing`.
-- Espécie e estado são persistidos e precisam ser confirmados na entidade.
-- Uma tentativa de liberação nunca é repetida às cegas.
-- O núcleo progride apenas enquanto seu chunk está sendo processado.
-- Dados inválidos geram `uncertain`; não se inventa uma espécie ou criatura de fallback.
+## Ainda falta
+1. Ferramenta administrativa de diagnóstico e reconciliação manual de estados `uncertain`.
+2. Resposta a explosões, dano/interrupção e condições ambientais adversas.
+3. Conectar fraquezas de fogo e som ao núcleo e à gosma.
+4. Limites, carga de muitos núcleos, memória e desempenho.
+5. Testes de reinício, chunk unload/reload, multiplayer e troca de dimensão.
+6. Validação real dentro do Bedrock Android.
+7. Importar/adaptar a geometria Void Meteor e fazer as rachaduras roxas crescerem sem mudar a silhueta durante os estágios.
 
 ## Testes automatizados
-Na 1.6.46, **187 testes Node passaram**, incluindo alimentação, cooldown, limite nutritivo, recusa após maturação, falhas de inventário/persistência, transferência da reserva ao recém-nascido, ambiente, ruptura, liberação e estado incerto. A checagem validou 70 arquivos JS/MJS, 37 JSONs e 147/147 referências de áudio. Os testes usam mocks e **não substituem execução real dentro do Bedrock**.
+**190 testes passaram, 0 falhas**. A cobertura nova inclui mineração cancelada, preservação de blocos comuns, recuperação de entrada ausente e falha fechada para índice malformado. Verificação: 70 JS/MJS, 37 JSONs, 147/147 referências de áudio. Os testes usam mocks; não validam o runtime do Minecraft.
