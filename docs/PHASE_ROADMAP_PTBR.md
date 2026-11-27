@@ -20,16 +20,14 @@ Este roteiro combina o estado real do código com o planejamento criativo. A pes
 
 **Estado:** implementação de código concluída na 1.6.53, com 235 testes automatizados aprovados. Só resta validação no Bedrock real (renderização, colisão, persistência, multiplayer e desempenho Android). Essa pendência externa não bloqueia a fase 3.
 
-## 3. Nascimento e fase livre da gosma
-**Implementado até 1.6.53:** \`ss:symbiote\` nasce do núcleo como gosma rasteira autônoma; busca hospedeiros, calcula compatibilidade, mantém fome/energia/exposição e pode ser alimentada/expulsa. \`ss:venom\` é a forma ligada/humanoide, não a criatura livre.
+## 3. Nascimento, autonomia e uso de hospedeiros
+**Implementado:** `ss:symbiote` é a gosma livre e autônoma; `ss:venom` é forma ligada/humanoide. Na 1.6.54, a gosma ganhou exploração curta, busca por alimento, abrigo e evasão de hostis.
 
-**Autonomia livre — 1.6.54:** sem alvo válido, a gosma explora destinos curtos em superfícies verificadas; procura comida caída quando fome/energia justificam; afasta-se de fogo/perigos reconhecidos; evade criaturas hostis próximas sem iniciar combate automaticamente. Energia crítica interrompe exploração não urgente. Perturbação sônica acima do limiar pausa a locomoção.
+**Controle e predação (1.6.55):** compatibilidade, vontade e utilidade física do corpo são sistemas separados. Animais passivos têm vontade baixa; villagers/monstros comuns contestam; iron golem e Warden têm resistência de elite; Ender Dragon/Wither bloqueados. Jogadores continuam no sistema avançado independente. Hospedeiros dominados podem usar seus próprios movimentos/ataques para caçar presas terrestres e aquáticas; a carne caída é consumida pelo ciclo biológico. Sem presa e com fome extrema, um hospedeiro orgânico pode ser parasitado até morrer; dano recusado não concede alimento. Personalidade altera preservação, caça e limiar de sacrifício. `hostKnowledge` persiste familiaridade por classe de corpo.
 
-**Relógios separados:** percepção de alimento/ameaças a cada 20 ticks, steering de impulso curto a cada 5 ticks. Movimento não avança fome, energia, idade, memória ou relacionamento. Objetivos são guardados em propriedades dinâmicas e o cooldown da exploração fica no estado persistente.
+**Ainda falta:** curiosidade e investigação contextual; escolha alimento/abrigo/hospedeiro em situações concorrentes; navegação complexa; animar ataques por espécie; habilidades especiais corporais; memória espacial e personalidade influenciando exploração.
 
-**Ainda falta:** exploração contextual de estruturas/biomas; curiosidade e investigação não destrutiva; seleção concorrente entre alimento, abrigo e hospedeiro; navegação em terrenos complexos; memória espacial e personalidade influenciando destinos; rotina de repouso em abrigo.
-
-**Estado:** fase 3 iniciada na 1.6.54. A primeira camada de autonomia está implementada e coberta pela bateria de 246 testes. Física e pathfinding reais ainda precisam de Bedrock in-game; essa limitação não bloqueia o desenvolvimento da próxima prioridade.
+**Estado:** fase 3 em andamento. 265 testes automatizados aprovados na 1.6.55; física/pathfinding/animação reais pendentes de Bedrock.
 
 ## 4. Inteligência, personalidade, memória e voz
 **Implementado:** camadas de decisão, memória, relações, personalidade e voz; 147 falas sintetizadas em pt-BR.
@@ -49,18 +47,22 @@ Este roteiro combina o estado real do código com o planejamento criativo. A pes
 
 **Regra de design:** a letalidade permanente do fogo é uma escolha para o addon, aprovada pelo usuário, não uma lei invariável de todas as histórias.
 ## 6. Busca, avaliação e compatibilidade do hospedeiro
-**Implementado:** registro de hospedeiros, cálculo inicial de compatibilidade, força e preferências.
+**Implementado até 1.6.54:** registro de hospedeiros, cálculo inicial de compatibilidade, força e preferências.
 
-**Inspiração:** Agent Venom/Flash como parceria disciplinada, além da ideia Marvel de vínculo empático Klyntar-hospedeiro.
+**Integração 1.6.55:** compatibilidade biológica é independente de vontade e utilidade física. A vontade é configurada por classe e individualmente; animais passivos são quase sempre dominados, villagers/monstros comuns resistem mais, iron golem/Warden são elite e bosses permanecem bloqueados. Utilidade do corpo (mobilidade, força, durabilidade, sentidos, ataque, caça e modo de movimento) altera a escolha sem alterar compatibilidade. Familiaridade por tipo de hospedeiro é persistida em `hostKnowledge`.
 
-**Propostas:** avaliar força e saúde separadas de compatibilidade; considerar espécie, comportamento, estabilidade e contexto; aprender com rejeições; permitir preferência por animais/mobs; explicar aproximação, hesitação ou recuo por sinais observáveis.
+**Próximas propostas:** ampliar combinações, contextualizar saúde/estabilidade/ameaça, memória de rejeições e testes in-game de classes variadas.
+
 
 ## 7. União, rejeição e disputa de controle
-**Implementado:** cálculo de compatibilidade, registro de tentativas, conflito/controle involuntário contextual.
+**Implementado:** cálculo de compatibilidade, registro de tentativas, controle involuntário contextual; 1.6.55 adiciona resolução de vontade/resistência NPC sem substituir o sistema avançado do jogador.
 
 **Inspiração:** influência gradual do traje sobre Peter; aliança Eddie-simbionte em `Amazing Spider-Man` #300; separação e ambivalência em `Separation Anxiety`.
 
-**Propostas:** contato → tentativa → adaptação → estabilização; duas vontades persistentes; influência gradual e resistência; compatibilidade reduz conflito mas não elimina divergência; separação guarda memória e pode afetar reencontro.
+**Implementação NPC 1.6.55:** animais passivos são dominados rapidamente; villagers e monstros comuns contestam; iron golem/Warden exigem pressão e traits mais fortes. Ender Dragon/Wither são recusados na entrada e no vínculo. Players continuam com disputa de controle própria e mais elaborada.
+
+**Próximas propostas:** integração mais profunda com ciclo de rejeição e separação, influência prolongada, consequências de tentativa falha, e depois habilidades corporais específicas.
+
 
 ## 8. Manifestação no hospedeiro e habilidades
 **Implementado:** `ss:venom` como apresentação vinculada, com modelo, animações, itens, habilidades e cooldowns.
