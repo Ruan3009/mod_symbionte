@@ -21,11 +21,15 @@ Este roteiro combina o estado real do código com o planejamento criativo. A pes
 **Estado:** implementação de código concluída na 1.6.53, com 235 testes automatizados aprovados. Só resta validação no Bedrock real (renderização, colisão, persistência, multiplayer e desempenho Android). Essa pendência externa não bloqueia a fase 3.
 
 ## 3. Nascimento e fase livre da gosma
-**Implementado:** `ss:symbiote` livre, movimento rasteiro e base de autonomia; `ss:venom` é forma ligada/manifestada, não o ser que nasce do núcleo.
+**Implementado até 1.6.53:** \`ss:symbiote\` nasce do núcleo como gosma rasteira autônoma; busca hospedeiros, calcula compatibilidade, mantém fome/energia/exposição e pode ser alimentada/expulsa. \`ss:venom\` é a forma ligada/humanoide, não a criatura livre.
 
-**Inspiração:** Klyntar como seres sencientes e empáticos, não só trajes; objetivo próprio do Venom em `Lethal Protector`.
+**Autonomia livre — 1.6.54:** sem alvo válido, a gosma explora destinos curtos em superfícies verificadas; procura comida caída quando fome/energia justificam; afasta-se de fogo/perigos reconhecidos; evade criaturas hostis próximas sem iniciar combate automaticamente. Energia crítica interrompe exploração não urgente. Perturbação sônica acima do limiar pausa a locomoção.
 
-**Propostas:** explorar antes de escolher hospedeiro; curiosidade, medo, fome, repouso e proteção como prioridades concorrentes; reconhecimento do jogador que cuidou do núcleo, sem vínculo automático; buscar abrigo quando debilitado.
+**Relógios separados:** percepção de alimento/ameaças a cada 20 ticks, steering de impulso curto a cada 5 ticks. Movimento não avança fome, energia, idade, memória ou relacionamento. Objetivos são guardados em propriedades dinâmicas e o cooldown da exploração fica no estado persistente.
+
+**Ainda falta:** exploração contextual de estruturas/biomas; curiosidade e investigação não destrutiva; seleção concorrente entre alimento, abrigo e hospedeiro; navegação em terrenos complexos; memória espacial e personalidade influenciando destinos; rotina de repouso em abrigo.
+
+**Estado:** fase 3 iniciada na 1.6.54. A primeira camada de autonomia está implementada e coberta pela bateria de 246 testes. Física e pathfinding reais ainda precisam de Bedrock in-game; essa limitação não bloqueia o desenvolvimento da próxima prioridade.
 
 ## 4. Inteligência, personalidade, memória e voz
 **Implementado:** camadas de decisão, memória, relações, personalidade e voz; 147 falas sintetizadas em pt-BR.
