@@ -1,39 +1,74 @@
-# Fase 3 — Nascimento e autonomia da gosma livre
+# Fase 3 — Nascimento, autonomia e uso de hospedeiros
 
-Status: **iniciada na 1.6.54**. Esta fase desenvolve a criatura rasteira que nasce do núcleo, antes de assumir um hospedeiro.
+Status: **em andamento na 1.6.55**.
 
-## Identidade das entidades
-- \`ss:symbiote\`: organismo livre, rasteiro, persistente e autônomo; é a entidade que nasce do núcleo.
-- \`ss:venom\`: apresentação humanoide/vinculada. Não é o organismo livre, não nasce como entidade separada e não executa a rotina de exploração.
+## Identidade
+- `ss:symbiote`: organismo rasteiro livre, nasce do núcleo e procura hospedeiros.
+- `ss:venom`: forma humanoide/vinculada; não é o organismo livre e não executa a rotina independente de exploração/caça.
 
 ## Autonomia livre — 1.6.54
-Quando não há um hospedeiro válido em perseguição, a gosma não fica simplesmente parada:
-- **Exploração:** seleciona destinos curtos em superfícies verificadas, com direção determinística por indivíduo/ciclo.
-- **Busca de alimento:** quando fome/energia justificam, identifica itens alimentares caídos e se aproxima; o consumo continua usando o ciclo biológico e a transação de alimento já existente.
-- **Abrigo e evasão de fogo:** fogo confirmado ou exposição crítica priorizam uma superfície segura longe de perigos reconhecidos.
-- **Evasão de hostis:** detecta criaturas da família \`monster\` nas proximidades e se afasta; não inicia combate automaticamente só por perceber uma ameaça.
-- **Repouso:** energia muito baixa interrompe exploração não urgente para conservar energia.
-- **Perturbação sônica:** acima do limiar, a locomoção autônoma fica suspensa.
+Sem hospedeiro, a gosma explora destinos curtos, procura alimentos quando precisa, procura abrigo/afasta-se de fogo e evade criaturas hostis. Energia crítica pausa exploração não urgente. Percepção ocorre a cada 20 ticks e impulsos curtos a cada 5; movimento não acelera relógios biológicos.
 
-## Relógios e desempenho
-- Percepção de comida/ameaças: a cada 20 ticks.
-- Steering por impulsos curtos: a cada 5 ticks.
-- Movimento não avança fome, energia, idade, memória ou relacionamento; esses relógios permanecem no ciclo biológico existente.
-- Objetivo atual fica em propriedades dinâmicas da entidade; o último ciclo de exploração é persistido no registro biológico.
-- Destinos são curtos e requerem chão seguro, dois blocos de espaço livre e posições carregadas. Não há teleporte como rotina de roaming.
-- Se não houver superfície segura ou a gosma ficar presa, o destino é abandonado e recalculado.
+## Três dimensões independentes do hospedeiro — 1.6.55
 
-## Próximas prioridades
-1. Curiosidade e investigação contextual de estruturas/objetos, sem interações destrutivas.
-2. Escolha concorrente entre alimento, abrigo e hospedeiro quando vários estímulos aparecem juntos.
-3. Navegação em degraus, água e obstáculos mais complexos sem teleporte frequente.
-4. Memória espacial limitada: reconhecer locais seguros, áreas perigosas e locais onde encontrou alimento.
-5. Personalidade individual influenciando exploração, cautela, curiosidade e persistência.
+### 1. Compatibilidade biológica
+Determina estabilidade, stress e risco de rejeição. Não representa vontade nem utilidade. Um simbionte pode aceitar um hospedeiro de baixa compatibilidade como ferramenta temporária se a fome, personalidade e oportunidade justificarem.
 
-## QA da 1.6.54
-- 246 testes Node aprovados, 0 falhas.
-- Checker: 74 JavaScript/MJS, 38 JSON, 147/147 referências de áudio.
-- Testes cobrem prioridade de decisões, comida, abrigo, evasão, repouso, direção determinística, steering limitado, coordenadas inválidas e cooldown.
-- Testes usam mocks/funções puras; não provam física, colisão, pathfinding nem desempenho no Bedrock real.
+### 2. Vontade e resistência
+A vontade NPC é perfilada por espécie/classe e pode ser modificada no indivíduo por `ss:host_will`.
+- Passivos: vaca 9, porco 11, ovelha 8, galinha 6, coelho 12 — controle normalmente rápido.
+- Montarias e animais móveis: cavalo 24, burro 21, mula 22, camelo 28 — oferecem mais resistência, mas são úteis como transporte.
+- Villager 75 e wandering trader 72.
+- Monstros comuns (zombie, husk, drowned, skeleton, stray e outros perfis) contestam com mais força.
+- Iron golem 89 e Warden 96 são hospedeiros de resistência de elite.
+- Ender Dragon e Wither têm vontade 100 e `blocked: true`; são reservados para fase futura.
+- O controle avançado de `minecraft:player` não é substituído e continua no fluxo elaborado de vontade/disputa existente.
 
-A fase 2 foi concluída em nível de implementação na 1.6.53. A validação in-game permanece pendente por indisponibilidade do dispositivo, mas não bloqueia a fase 3.
+Os valores são parâmetros de design do addon, não medidas canônicas do Minecraft.
+
+### 3. Utilidade física
+Perfil independente de mobilidade, força, durabilidade, sentidos, ataque, caça e modo de movimento.
+- Cavalo: locomoção mais rápida.
+- Peixe, golfinho, axolote e outros corpos aquáticos: direção tridimensional limitada.
+- Lobos, raposas, felinos, aranhas e predadores: maior adequação à caça.
+- Iron golem: força e ataque altos; corpo não orgânico e não pode ser consumido pelo simbionte.
+
+Alterar vontade ou utilidade não modifica a compatibilidade biológica.
+
+## Predação pelo corpo hospedeiro
+Quando um NPC está dominado e o estado biológico justifica:
+1. Seleciona presa de uma lista explícita de drops alimentares.
+2. Pondera distância, valor nutricional, saúde do alvo e risco.
+3. Move e orienta o corpo hospedeiro por steering/impulsos limitados.
+4. Ataca usando a entidade hospedeira, não um Venom separado.
+5. Registra sucesso de caça apenas quando a morte do alvo é confirmada.
+6. Consome carne/peixe que cair usando o fluxo alimentar existente.
+
+Presas terrestres iniciais: vaca, porco, ovelha, galinha, coelho e hoglin. Aquáticas: cod, salmon, tropical fish e pufferfish. Player, simbiontes, villagers e criaturas sem drop alimentar configurado são excluídos. A lista só cresce quando drops são confirmados.
+
+## Parasitismo do próprio hospedeiro
+Se a presa não estiver disponível e a fome ficar extrema, o simbionte pode consumir gradualmente um hospedeiro orgânico. Não é morte instantânea. O benefício nutritivo só é creditado quando o dano ao hospedeiro é confirmado pelo resultado do `Entity.applyDamage`; falha não concede alimento e mantém o acumulador para retry. Corpos não orgânicos podem ser usados fisicamente, mas não consumidos. Se o hospedeiro orgânico morrer, o simbionte é liberado e pode consumir os drops de carne.
+
+## Personalidade aplicada à caça
+- **Estratégico/manipulador:** conserva um corpo útil, avalia mobilidade e caça antes de sacrificar o hospedeiro; thresholds de sacrifício maiores.
+- **Predatório:** procura alimento e caça com mais iniciativa.
+- **Protetor/leal/empático:** conserva o hospedeiro e evita parasitismo letal enquanto houver alternativas.
+- **Impulsivo/egoísta/agressivo:** aceita desgaste/sacrifício mais cedo quando a fome é crítica.
+
+Personalidade muda prioridades e limiares; não substitui os requisitos biológicos. Um simbionte não escolhe consumir um hospedeiro útil enquanto há presa acessível e sua caça é viável.
+
+## Familiaridade corporal
+`hostKnowledge` persiste mastery, hunts, successes e lastUsedTick por tipo de corpo. O simbionte aprende com experiência de uso e caça. A Script API não dá acesso às memórias internas privadas da IA vanilla dos mobs; não copiamos literalmente essas memórias, usamos uma camada própria de familiaridade.
+
+## Limites e próximas prioridades
+- Ender Dragon/Wither bloqueados nesta fase.
+- Animações de ataque específicas por espécie ainda não estão garantidas; movimento usa API pública de rotação/impulso e dano.
+- Pathfinding físico complexo, montarias aquáticas/aéreas, estruturas/curiosidade e habilidades especiais (teleporte Enderman, sonic Warden) exigem desenvolvimento e teste futuro.
+- Players continuam com controle avançado separado.
+
+## QA 1.6.55
+- 265 testes Node aprovados, 0 falhas em três execuções completas.
+- 76 JS/MJS, 38 JSON e 147/147 referências de áudio.
+- Testes cobrem separação compatibilidade/vontade/utilidade, perfis de hospedeiro, personalidades, caça, movimento, presas excluídas, sucesso confirmado e parasitismo transacional.
+- Mocks não substituem teste de física, pathfinding, ataques e persistência dentro do Bedrock.
+
