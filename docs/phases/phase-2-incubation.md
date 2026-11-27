@@ -1,6 +1,6 @@
 # Fase 2 — Núcleo do meteoro e incubação
 
-Status: **implementação concluída na 1.6.53; validação no Bedrock real pendente e não bloqueia a fase 3**.
+Status: **implementação concluída na 1.6.53; validada estruturalmente nos testes automatizados até 1.6.55. Validação no Bedrock real pendente e não bloqueia a fase 3**.
 
 ## Estrutura e incubação
 - Entidade legada \`ss:meteor_core\` continua compatível.
