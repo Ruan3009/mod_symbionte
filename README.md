@@ -98,6 +98,8 @@ The approved voice direction is a creative reference. New paid audio generation 
 - [Comic research and adaptation notes](docs/COMICS_ADAPTATION_ROADMAP_PTBR.md)
 - [Project vision and system design](docs/PROJECT_VISION.md)
 - [Technical direction and architecture](docs/TECHNICAL_DIRECTION.md)
+- [System map](docs/SYSTEM_MAP.md)
+- [Development and contribution notes](CONTRIBUTING.md)
 - [Development status and validation policy](docs/STATUS_AND_VALIDATION.md)
 - [Phase 2 — core and incubation](docs/phases/phase-2-incubation.md)
 - [Phase 3 — free symbiote and hosts](docs/phases/phase-3-free-symbiote.md)
