@@ -1,76 +1,138 @@
-# Symbiote Spider — Minecraft Bedrock
+# Symbiote Spider
+### A living symbiote companion concept for Minecraft Bedrock
 
-Projeto de addon para Minecraft Bedrock, independente do projeto Mark II.
+**Symbiote Spider** is an ambitious Minecraft Bedrock addon project exploring what it would feel like to share a world with a symbiote that has its own instincts, needs, memories, personality, and relationship with its host.
 
-## Estado atual do projeto
+The goal is not simply to add a Venom-shaped character. The project is built around a larger idea: **a companion that behaves like a living organism rather than a static entity or a command-following pet.**
 
-- **Versão mais recente informada pelo mantenedor: 1.6.93**
-- **Fase atual: Fase 4 — diálogos, personalidade e integração de voz do simbionte**
-- Plataforma-alvo de teste: Minecraft Bedrock Android.
-- A versão 1.6.93 é a referência de desenvolvimento. Os downloads das versões 1.6.91, 1.6.92 e 1.6.93 estão apresentando erro de recuperação; por isso, o pacote-fonte mais recente ainda precisa ser recuperado para continuar a integração com segurança.
-- Não usar uma versão antiga como substituta da 1.6.93 sem autorização: isso pode perder recursos e correções posteriores.
+> A symbiote should not feel like an item the player equips. It should feel like another mind sharing the same world.
 
-## Fase 4 — personalidade e voz
+The project is being developed for Bedrock, with Android/mobile performance and real-world gameplay constraints in mind.
 
-A direção vocal aprovada para Venom é uma voz de criatura alienígena grave, espessa, áspera e orgânica, mas com ritmo vivo, sarcasmo e carisma. A interpretação deve variar conforme a situação sem parecer uma leitura robótica nem ficar excessivamente lenta.
+---
 
-A biblioteca de interpretação está sendo desenvolvida com estes tons:
+## Why this project is different
 
-- Conversa neutra e curiosidade desconfiada
-- Sarcasmo e provocação divertida
-- Ameaça controlada
-- Raiva breve e explosiva
-- Proteção possessiva do hospedeiro
-- Sinceridade rara
-- Humor absurdo e risadas monstruosas
+Most creature addons focus on appearance, combat, or a collection of abilities. Symbiote Spider aims to connect several systems into one persistent experience:
 
-As novas frases elaboradas para esses tons ainda **não estão confirmadas como integradas ao addon**. A integração depende da recuperação do pacote-fonte correto da 1.6.93.
+- **Independent life:** a free symbiote can explore, seek shelter, react to danger, and pursue biological needs.
+- **Host evaluation:** compatibility, resistance, and the practical usefulness of a host body are treated as different factors.
+- **A relationship that matters:** how the player treats the symbiote should influence trust, reactions, dialogue, and future decisions.
+- **Character-driven dialogue:** speech should be tied to context, emotional state, memory, and the current relationship—not random lines repeated on a timer.
+- **Biological survival:** hunger, energy, rest, fire, and sonic disruption are intended to affect the symbiote's choices and behavior.
+- **A complete life cycle:** the long-term direction connects impact and incubation, free-form life, host bonding, manifestation, separation, and evolution.
 
-A voz personalizada escolhida está salva no serviço de criação de voz. Novas gravações podem consumir créditos; portanto, o projeto não deve depender de geração paga de áudio. Enquanto não houver novos arquivos de áudio disponíveis, as frases podem ser preparadas como conteúdo textual e organizadas para reutilizar sons existentes compatíveis.
+The ambition is to make these systems reinforce one another. A hungry symbiote should not only display a hunger message; hunger should influence its priorities. A host who repeatedly protects it should not merely increase a number; that history should eventually change how the symbiote behaves.
 
-## Última base de QA documentada
+## Project status
 
-A última validação detalhada registrada neste README é da versão **1.6.55**. Ela é um registro histórico de testes, não uma declaração de que a 1.6.93 passou pelos mesmos testes.
+This is an active, unfinished project. The design and historical implementation are substantial, but the latest complete source package is not currently available in the development workflow.
 
-### QA 1.6.55 — registro histórico
+| Area | Status |
+|---|---|
+| Historical Bedrock implementation | Documented through version 1.6.55 in the repository's archived QA and patch records |
+| Latest maintainer-reported version | 1.6.93 |
+| Current development focus | Phase 4: dialogue, personality, memory, and voice |
+| Latest source package | Recovery required before safe integration and release |
+| Current in-game verification of 1.6.93 | Not yet confirmed |
+| Public release/download metrics | Not available in this repository at this time |
 
-- `npm test`: **265 aprovados, 0 falhas**, em três execuções consecutivas.
-- `npm run check`: **76 JS/MJS, 38 JSON e 147/147 referências de áudio**.
-- Fonte base 1.6.54: 698 arquivos; fonte final: 707; patch: 22 caminhos (9 novos, 13 modificados, zero removidos).
-- Overlay reconstruído numa cópia limpa: 707 arquivos idênticos, sem ausências, extras ou diferenças.
-- 147 OGGs preservados byte a byte; packs e hashes conferidos.
+The version number 1.6.93 is the latest version reported by the maintainer, **not a claim that this repository currently contains a complete 1.6.93 source tree or release package**. The available GitHub history contains project documentation and historical patch material; the newest source package must be recovered before code changes can be safely applied.
 
-## Fase 3 — controle e predação (1.6.55, histórico)
+The latest detailed automated QA record in this repository is for **1.6.55**. Its results are historical and must not be interpreted as a test report for 1.6.93.
 
-O addon mantém três dimensões independentes: compatibilidade biológica, vontade/resistência e utilidade física do corpo. Alterar a vontade não altera compatibilidade; utilidade física muda a preferência e o tipo de movimento, não a compatibilidade.
+## Development direction: nine connected phases
 
-Animais passivos (vaca, porco, ovelha, galinha e coelho) têm vontade muito baixa e são normalmente dominados. Villagers e monstros comuns contestam mais. Iron golem e Warden são alvos de resistência de elite. Ender Dragon e Wither estavam bloqueados para uma fase futura. O controle avançado do jogador permanece separado.
+The project roadmap is organized into nine phases. These are not nine unrelated feature lists; they describe a symbiote's progression through a world and a relationship.
 
-Quando dominado, um hospedeiro NPC pode ser usado para procurar presas terrestres/aquáticas, mover o corpo com steering limitado e atacar usando a entidade hospedeira. Carne/peixe derrubados podem ser consumidos pelo ciclo biológico. Se não houver presa e a fome ficar extrema, hospedeiros orgânicos podem ser parasitados gradualmente; o crédito de alimento só ocorre quando o dano ao hospedeiro é confirmado. Hospedeiros não orgânicos podem ser usados fisicamente, mas não consumidos.
+1. **Arrival and impact** — a meteor event that evaluates terrain, adapts its impact, records the event, and protects nearby builds.
+2. **Core and incubation** — a persistent biological core with environmental incubation, feeding, rupture, and recovery.
+3. **Birth and free life** — a free symbiote entity with early autonomy, survival priorities, and host-seeking behavior.
+4. **Intelligence and identity** — decision-making, personality, memory, relationship, dialogue, and voice.
+5. **Biology and weaknesses** — hunger, energy, rest, fire exposure, and sonic disruption connected to survival.
+6. **Host search and compatibility** — evaluating potential hosts based on distinct biological and contextual factors.
+7. **Bonding and resistance** — the struggle and eventual cooperation between two wills.
+8. **Manifestation and abilities** — a host-linked Venom form, partial manifestation, and abilities with meaningful costs.
+9. **Long-term relationship and evolution** — persistent history, recognition, development, and a complete life cycle.
 
-Personalidade estratégica/manipuladora conserva um corpo útil e prefere caçar; predatória busca alimento; protetora/leal preserva o vínculo; impulsiva/egoísta aceita sacrificar o hospedeiro mais cedo. Familiaridade corporal é memória própria do addon por tipo de hospedeiro.
+The roadmap separates implemented work, planned work, comic-book inspiration, and original addon mechanics. A proposal does not become an implemented feature merely because it appears in the design.
 
-## Limites e testes
+## Design principles
 
-- A QA documentada acima corresponde à 1.6.55.
-- Minecraft Bedrock Android 1.26.66.1 é o alvo de teste informado, mas não há confirmação de teste de jogo da versão 1.6.93 neste README.
-- Testes Node e mocks não comprovam física, pathfinding, animações, multiplayer, persistência do engine ou FPS.
-- A API não expõe as memórias internas privadas da IA vanilla; `hostKnowledge` é memória própria do addon.
-- Não declarar novos recursos, áudios ou correções como implementados até serem integrados e verificados na versão-fonte atual.
+### 1. Behavior before spectacle
+Visual effects and combat abilities matter, but they should express the creature's state. The symbiote should have reasons to move, wait, retreat, feed, protect, or communicate.
 
-## Documentação
+### 2. Persistent identity
+The symbiote is an individual, not a disposable spawn. Its history, relationship, and learned familiarity should survive ordinary gameplay transitions when the engine permits it.
 
-- [Roteiro das nove fases](docs/PHASE_ROADMAP_PTBR.md)
-- [Pesquisa dos quadrinhos](docs/COMICS_ADAPTATION_ROADMAP_PTBR.md)
-- [Fase 2 — núcleo e incubação](docs/phases/phase-2-incubation.md)
-- [Fase 3 — gosma livre e hospedeiros](docs/phases/phase-3-free-symbiote.md)
-- [Fase 5 — biologia e fraquezas](docs/phases/phase-5-biology.md)
-- [Release 1.6.55 — changelog histórico](docs/releases/v1.6.55/CHANGELOG.md)
-- [Release 1.6.55 — QA histórico](docs/releases/v1.6.55/QA_REPORT.md)
-- [Release 1.6.55 — status histórico da fase 3](docs/releases/v1.6.55/PHASE_3_STATUS.md)
+### 3. Systems remain distinct
+Compatibility is not the same as willingness. Willingness is not the same as physical usefulness. Personality should influence decisions without silently rewriting biological compatibility.
 
-## Distribuição e recuperação
+### 4. Contextual dialogue
+A line should have a reason to occur. Repetition control, cooldowns, state checks, and memory-aware selection are core quality requirements—not optional polish.
 
-Os downloads das versões 1.6.91, 1.6.92 e 1.6.93 foram reportados com erro pelo mantenedor. Até a recuperação e verificação do pacote-fonte mais recente, este repositório não deve ser tratado como espelho garantido dos binários atuais.
+### 5. Mobile-aware engineering
+Bedrock Android is a target environment. Entity counts, tick work, pathfinding, world reads/writes, persistence, and recovery must be considered carefully.
 
-A conexão GitHub usada para atualizar este README permite editar documentação, mas não faz upload de assets binários de Release.
+### 6. No silent regressions
+Changes should preserve existing behavior unless a change is explicitly intended. Historical versions and validation records are retained as references; they are not replaced by unverified claims.
+
+### 7. Honest validation
+Automated tests, static checks, simulated environments, and in-game tests prove different things. The project documents what was actually checked and what remains uncertain.
+
+## Current Phase 4 focus
+
+Phase 4 is intended to make Venom feel like a recognizable individual:
+
+- A distinct, low, rough, organic voice direction with lively delivery and emotional range.
+- Different performance styles for curiosity, dry sarcasm, playful provocation, controlled threat, brief anger, protectiveness, rare sincerity, and absurd humor.
+- Dialogue that responds to the host, current events, and relationship history.
+- Fewer repeated lines and no dialogue loops without a meaningful state change.
+- A clear separation between prepared dialogue text, generated/recorded audio, and audio confirmed to be integrated in-game.
+
+The approved voice direction is a creative reference. New paid audio generation is not a dependency of the project; available audio and existing resources should be used responsibly.
+
+## Repository documentation
+
+- [Nine-phase roadmap](docs/PHASE_ROADMAP_PTBR.md)
+- [Comic research and adaptation notes](docs/COMICS_ADAPTATION_ROADMAP_PTBR.md)
+- [Project vision and system design](docs/PROJECT_VISION.md)
+- [Technical direction and architecture](docs/TECHNICAL_DIRECTION.md)
+- [Development status and validation policy](docs/STATUS_AND_VALIDATION.md)
+- [Phase 2 — core and incubation](docs/phases/phase-2-incubation.md)
+- [Phase 3 — free symbiote and hosts](docs/phases/phase-3-free-symbiote.md)
+- [Phase 5 — biology and weaknesses](docs/phases/phase-5-biology.md)
+- [Historical 1.6.55 changelog](docs/releases/v1.6.55/CHANGELOG.md)
+- [Historical 1.6.55 QA report](docs/releases/v1.6.55/QA_REPORT.md)
+- [Historical Phase 3 status](docs/releases/v1.6.55/PHASE_3_STATUS.md)
+
+## Research and inspiration
+
+The project draws inspiration from symbiote stories involving the black suit, Eddie Brock and Venom, host relationships, separation, descendants, and the wider Klyntar mythology. The comic research document distinguishes published material from interpretation and original game design.
+
+This is a **fan-made, non-official project**. It is not affiliated with or endorsed by Marvel, Mojang, or Microsoft. Venom and related Marvel characters are third-party intellectual property. The repository is intended to document development and research; rights and platform rules must be considered before any commercial distribution.
+
+## Development and testing
+
+The project targets Minecraft Bedrock on Android/mobile. The maintainer has reported Bedrock 1.26.66.1 as a target version, but compatibility must be verified against each actual package.
+
+A responsible validation pass should distinguish:
+
+- source and JSON consistency;
+- script tests and mocked engine behavior;
+- package integrity and asset references;
+- world persistence and recovery;
+- collision, navigation, animation, and entity behavior in Bedrock;
+- multiplayer behavior and mobile performance.
+
+A passing script test does not prove in-game physics, pathfinding, animation, multiplayer, persistence, or frame rate.
+
+## Download and source availability
+
+The maintainer has reported download/retrieval errors for versions 1.6.91–1.6.93. Until the correct source and package are recovered and checked, this repository should not be treated as a verified mirror of those versions or as a current installable release.
+
+The project will not silently replace the latest intended base with an older version. Any fallback would need to be clearly identified and approved.
+
+---
+
+*Built iteratively by an independent creator, with a focus on creature behavior, persistent character identity, and systems that make the world feel alive.*
