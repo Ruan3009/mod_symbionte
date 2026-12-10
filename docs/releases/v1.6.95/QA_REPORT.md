@@ -21,6 +21,7 @@ Fonte completa: `SymbioteSpider_v1.6.94_Source.zip`, enviada pelo usuário.
 
 ## Voz
 - Oito gravações take 2 continuam alcançáveis e reproduzem em pitch/volume 1.0.
+- O teste do Comunicador seleciona `venom_selected_take2_protect_01` (“Fique atrás de mim.”).
 - 3.666 clipes eSpeak permanecem legados; conversão total ainda não feita.
 - Nenhuma geração de voz paga foi iniciada.
 
