@@ -129,6 +129,20 @@ A responsible validation pass should distinguish:
 
 A passing script test does not prove in-game physics, pathfinding, animation, multiplayer, persistence, or frame rate.
 
+## Current reconstruction candidate — 1.6.93
+
+The maintainer recovered the complete **1.6.91** source archive and used it to prepare a **1.6.93 reconstruction candidate** on the [rebuild/v1.6.93-candidate branch](https://github.com/Ruan3009/mod_symbionte/tree/rebuild/v1.6.93-candidate). The branch contains the reproducible code/documentation patch, source provenance, changelog, and QA report.
+
+- Automated regression suite: **663 passed, 0 failed**.
+- Structural/package check: **PASS**.
+- Voice library: all **3,666 OGG files** retained byte-for-byte from the recovered 1.6.91 archive.
+- Source changes: 13 existing files modified, 8 documentation files added, 0 paths removed.
+- Minecraft Bedrock in-game validation: **pending**.
+
+The original 1.6.93 source and complete 1.6.92/1.6.93 change records were not available. This candidate must not be described as an exact copy of, or verified equivalent to, the original 1.6.93. The large installable/source archives are distributed separately; this branch stores the patch and evidence, not a duplicate of the approximately 150 MB Resource Pack.
+
+[Open the reconstruction patch and QA documents](https://github.com/Ruan3009/mod_symbionte/tree/rebuild/v1.6.93-candidate/patches/v1.6.93-rebuild).
+
 ## Download and source availability
 
 The maintainer has reported download/retrieval errors for versions 1.6.91–1.6.93. Until the correct source and package are recovered and checked, this repository should not be treated as a verified mirror of those versions or as a current installable release.
