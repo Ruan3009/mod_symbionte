@@ -5,16 +5,17 @@
 - Latest version reported by the maintainer: **1.6.93**.
 - Historical detailed QA available in this repository: **1.6.55**.
 - Current focus reported by the maintainer: **Phase 4 — dialogue, personality, memory, and voice**.
-- Latest source package: **not currently recovered in the development workflow**.
-- In-game validation of 1.6.93: **not confirmed**.
+- Latest complete source archive recovered in this workflow: **1.6.91** (SHA-256 recorded in the reconstruction branch).
+- 1.6.93 reconstruction candidate: **built from 1.6.91; original 1.6.93 equivalence not verified**.
+- In-game validation of the candidate: **not yet performed**.
 
 This status is intentionally conservative. It distinguishes the maintainer's latest version information from what can be inspected and reproduced from this repository.
 
 ## What the repository currently demonstrates
 
-The repository contains a structured nine-phase roadmap, comic adaptation research, historical release documentation, and patch material through the historical 1.6.55 QA baseline. The documentation records previous implementation and test work in detail.
+The repository contains the project roadmap, architecture and research documentation, historical 1.6.55 records, and a reproducible 1.6.93 reconstruction patch. The complete 1.6.91 source archive was recovered from the maintainer and used as the base for the candidate.
 
-It does not currently provide a verified, complete source snapshot of 1.6.93. The missing source prevents safe code-level integration and prevents the historical QA results from being applied to the newer version.
+The candidate reports 663 automated tests passing, a successful structural check, and byte-identical preservation of all 3,666 OGG files. It is not a verified complete mirror of the original 1.6.93 because that original source and its intervening change records were not available.
 
 ## Historical QA: 1.6.55
 
@@ -29,12 +30,10 @@ These are historical results for the documented 1.6.55 source and process. They 
 
 ## Current blockers
 
-1. Recover the exact source package for the intended current base (1.6.93).
-2. Verify its version metadata and file inventory.
-3. Reconcile the source against the repository's historical patch/documentation record.
-4. Integrate Phase 4 dialogue and voice work without deleting or regressing later features.
-5. Run static checks and automated tests against that exact source.
-6. Test in Minecraft Bedrock Android and record observed results separately from simulations.
+1. Recover the original 1.6.93 source archive and complete 1.6.92/1.6.93 change records, if available, to compare against this reconstruction.
+2. Test the candidate in Minecraft Bedrock Android, including dialogue/memory behavior, audio playback, persistence, and mobile performance.
+3. Reconcile any observed differences without removing existing systems or assets.
+4. Keep automated, package, and in-game evidence separate in the next QA report.
 
 ## Validation language
 
