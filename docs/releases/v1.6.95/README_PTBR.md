@@ -12,7 +12,7 @@ Limite assumido: é uma proteção perto de jogadores presentes no mundo, não u
 
 ## Voz
 
-A biblioteca contém 3.674 OGGs: oito gravações reais da voz ElevenLabs take 2 aprovada e 3.666 clipes legados eSpeak. As oito gravações aprovadas são reproduzidas no pitch e volume originais. Os 3.666 clipes legados ainda não foram convertidos.
+A biblioteca contém 3.674 OGGs: oito gravações reais da voz ElevenLabs take 2 aprovada e 3.666 clipes legados eSpeak. As oito gravações aprovadas são reproduzidas no pitch e volume originais. O teste do Comunicador agora toca diretamente “Fique atrás de mim.”, uma das oito gravações reais. Os 3.666 clipes legados ainda não foram convertidos.
 
 O catálogo legado tem 653.140 caracteres. Uma estimativa feita sem gerar áudio apontou aproximadamente 646.192 créditos / US$ 64,62 para a conversão integral. O valor é aproximado; nenhuma geração em lote foi iniciada ou cobrada nesta versão.
 
